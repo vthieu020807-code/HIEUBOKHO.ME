@@ -1,0 +1,10 @@
+{
+  "name": "Maritime English Hub — 8 Chủ Đề & Vấn Đáp",
+  "short_name": "Maritime EN",
+  "description": "Ứng dụng học Tiếng Anh Hàng Hải (8 Lesson, Từ vựng IPA, 5 kỹ năng, Vấn đáp & Đề nghe Q4)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#061124",
+  "theme_color": "#0c1f3a",
+  "lang": "vi"
+}
