@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c1f3a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Maritime EN" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚓</text></svg>" />
+  <title>Maritime English Hub — Học Tiếng Anh Hàng Hải (8 Chủ Đề)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">⚓</div>
+        <div>
+          <div class="brand-title">Maritime English</div>
+          <div class="brand-sub">8 Chủ Đề &amp; Vấn Đáp</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">TỔNG QUAN</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🧭</span>
+          <span class="nav-text">Bảng điều khiển</span>
+        </button>
+        <button class="nav-item" data-view="exam-listening">
+          <span class="nav-icon">🎧</span>
+          <span class="nav-text">Đề nghe điền từ (Q4)</span>
+          <span class="badge-new">8 Đề</span>
+        </button>
+        <button class="nav-item" data-view="my-vocab">
+          <span class="nav-icon">📝</span>
+          <span class="nav-text">Sổ từ vựng của tôi</span>
+          <span class="badge-new" id="saved-notes-badge" style="background:rgba(245,158,11,0.22);color:#fcd34d">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section-label">8 CHỦ ĐỀ BÀI HỌC</div>
+      <nav class="nav-list" id="lesson-nav-list">
+        <!-- Populated dynamically by app.js -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-summary">
+          <div class="progress-summary-head">
+            <span>Tiến độ hoàn thành</span>
+            <strong id="overall-progress-pct">0%</strong>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="overall-progress-bar" style="width: 0%"></div>
+          </div>
+          <div class="progress-footer-row">
+            <span id="unlocked-count-label">Đã mở khóa: 1/8 bài</span>
+            <button class="btn-reset-progress" id="reset-progress-btn" title="Đặt lại toàn bộ tiến độ học">↺ Đặt lại</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu">☰</button>
+          <div class="breadcrumb" id="topbar-breadcrumb">Bảng điều khiển</div>
+        </div>
+        <div class="topbar-right">
+          <div class="voice-control" title="Tốc độ đọc tiếng Anh">
+            <label for="tts-rate">🔊 Tốc độ:</label>
+            <select id="tts-rate">
+              <option value="0.75">0.75x (Chậm)</option>
+              <option value="0.9">0.9x (Vừa)</option>
+              <option value="1" selected>1.0x (Chuẩn)</option>
+              <option value="1.15">1.15x (Nhanh)</option>
+            </select>
+          </div>
+          <button class="btn-ghost btn-sm" id="stop-audio-btn" title="Dừng đọc">⏹ Dừng giọng đọc</button>
+        </div>
+      </header>
+
+      <main class="content-area" id="main-content">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Điều hướng di động">
+    <button class="mbn-item active" data-mbn="dashboard">
+      <span class="mbn-icon">🧭</span>
+      <span class="mbn-label">Tổng quan</span>
+    </button>
+    <button class="mbn-item" data-mbn="lesson">
+      <span class="mbn-icon">📖</span>
+      <span class="mbn-label">Bài học</span>
+    </button>
+    <button class="mbn-item" data-mbn="exam-listening">
+      <span class="mbn-icon">🎧</span>
+      <span class="mbn-label">Đề Q4</span>
+    </button>
+    <button class="mbn-item" data-mbn="my-vocab">
+      <span class="mbn-icon">📝</span>
+      <span class="mbn-label">Sổ từ</span>
+      <span class="mbn-badge" id="mbn-notes-badge">0</span>
+    </button>
+    <button class="mbn-item" data-mbn="menu">
+      <span class="mbn-icon">☰</span>
+      <span class="mbn-label">8 Bài</span>
+    </button>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Data Scripts -->
+  <script src="data/lessons-1-4.js"></script>
+  <script src="data/lessons-5-8.js"></script>
+  <script src="data/exam-listening.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
