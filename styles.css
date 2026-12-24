@@ -1771,3 +1771,252 @@ html, body {
     padding: 14px;
   }
 }
+
+
+/* ========== Dedicated Daily Vocab Quiz (6 words/day) ========== */
+@media (max-width: 900px) {
+  .mobile-bottom-nav {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .mbn-label {
+    font-size: 9.5px;
+  }
+}
+
+.vq-lesson-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.vq-lesson-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--slate-200);
+  background: var(--white);
+  color: var(--slate-700);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.vq-lesson-pill.active {
+  background: var(--navy-900);
+  color: var(--white);
+  border-color: var(--navy-900);
+}
+
+.vq-lesson-pill.done {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.vq-lesson-pill.done.active {
+  background: var(--emerald-600);
+  color: var(--white);
+  border-color: var(--emerald-600);
+}
+
+.vq-lesson-pill.locked {
+  opacity: 0.5;
+  background: var(--slate-100);
+  cursor: not-allowed;
+}
+
+.vq-progress-card {
+  background: linear-gradient(135deg, #0c1f3a 0%, #153460 100%);
+  color: var(--white);
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+
+.vq-progress-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.vq-stat-chip {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.vq-question-card {
+  background: var(--white);
+  border: 1.5px solid var(--slate-200);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.vq-word-dots {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.vq-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  border: 1.5px solid var(--slate-200);
+  background: var(--slate-50);
+  color: var(--slate-500);
+  cursor: pointer;
+}
+
+.vq-dot.current {
+  border-color: var(--ocean-600);
+  background: var(--ocean-100);
+  color: var(--ocean-600);
+}
+
+.vq-dot.passed {
+  border-color: var(--emerald-600);
+  background: var(--emerald-100);
+  color: #065f46;
+}
+
+.vq-section-box {
+  border: 1px solid var(--slate-200);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: var(--slate-50);
+}
+
+.vq-section-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy-900);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vq-choices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.vq-choice-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--slate-200);
+  background: var(--white);
+  color: var(--slate-900);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.vq-choice-btn.ipa-choice {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+}
+
+.vq-choice-btn:hover {
+  border-color: var(--ocean-500);
+}
+
+.vq-choice-btn.selected {
+  border-color: var(--ocean-600);
+  background: var(--ocean-100);
+  color: var(--navy-900);
+}
+
+.vq-choice-btn.is-correct {
+  border-color: var(--emerald-600);
+  background: var(--emerald-100);
+  color: #065f46;
+}
+
+.vq-choice-btn.is-wrong {
+  border-color: var(--rose-600);
+  background: var(--rose-100);
+  color: #9f1239;
+}
+
+.vq-spell-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--slate-300);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--white);
+  color: var(--navy-900);
+}
+
+.vq-spell-input:focus {
+  outline: none;
+  border-color: var(--ocean-600);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+
+.vq-spell-input.is-correct {
+  border-color: var(--emerald-600);
+  background: var(--emerald-100);
+  color: #065f46;
+}
+
+.vq-spell-input.is-wrong {
+  border-color: var(--rose-600);
+  background: var(--rose-100);
+  color: #9f1239;
+}
+
+@media (max-width: 900px) {
+  .vq-lesson-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .vq-lesson-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .vq-lesson-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .vq-choices-grid {
+    grid-template-columns: 1fr;
+  }
+  .vq-question-card {
+    padding: 15px 14px;
+  }
+  .vq-spell-input {
+    font-size: 16px;
+  }
+}
