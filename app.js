@@ -52,6 +52,7 @@
   const overallBarEl = document.getElementById("overall-progress-bar");
   const unlockedCountEl = document.getElementById("unlocked-count-label");
   const savedNotesBadgeEl = document.getElementById("saved-notes-badge");
+  const vqNavBadgeEl = document.getElementById("vq-nav-badge");
   const mbnNotesBadgeEl = document.getElementById("mbn-notes-badge");
   const mobileBottomNav = document.getElementById("mobile-bottom-nav");
   const resetProgressBtn = document.getElementById("reset-progress-btn");
@@ -59,7 +60,20 @@
   const stopAudioBtn = document.getElementById("stop-audio-btn");
   const toastEl = document.getElementById("toast");
 
+  // Vocab Quiz runtime state (not persisted)
+  const DAILY_VQ_QUOTA = 6;
+  let vqCurrentIdx = 0;
+  let vqWordState = {}; // keyed by `${lessonId}::${term}` -> { step: 1|2, selIpa, selMeaning, ipaOpts, meaningOpts, step1Error, spellError }
+
   // ---------- Progress Persistence & Sequential Unlocking ----------
+  function defaultVocabQuiz() {
+    const passedByLesson = {};
+    LESSONS.forEach((l) => {
+      passedByLesson[l.id] = [];
+    });
+    return { activeLessonId: 1, passedByLesson, dailyByLesson: {} };
+  }
+
   function defaultProgress() {
     const lessons = {};
     LESSONS.forEach((l) => {
@@ -72,7 +86,7 @@
         oral: false
       };
     });
-    return { lessons, examDone: {}, savedNotes: [], userTranslations: {} };
+    return { lessons, examDone: {}, savedNotes: [], userTranslations: {}, vocabQuiz: defaultVocabQuiz() };
   }
 
   function loadProgress() {
@@ -96,6 +110,19 @@
       }
       if (parsed && parsed.userTranslations && typeof parsed.userTranslations === "object") {
         base.userTranslations = parsed.userTranslations;
+      }
+      if (parsed && parsed.vocabQuiz && typeof parsed.vocabQuiz === "object") {
+        base.vocabQuiz.activeLessonId = Number(parsed.vocabQuiz.activeLessonId) || 1;
+        if (parsed.vocabQuiz.passedByLesson) {
+          LESSONS.forEach((l) => {
+            if (Array.isArray(parsed.vocabQuiz.passedByLesson[l.id])) {
+              base.vocabQuiz.passedByLesson[l.id] = parsed.vocabQuiz.passedByLesson[l.id];
+            }
+          });
+        }
+        if (parsed.vocabQuiz.dailyByLesson && typeof parsed.vocabQuiz.dailyByLesson === "object") {
+          base.vocabQuiz.dailyByLesson = parsed.vocabQuiz.dailyByLesson;
+        }
       }
       return base;
     } catch {
@@ -301,6 +328,10 @@
     if (savedNotesBadgeEl) {
       savedNotesBadgeEl.textContent = String((progress.savedNotes || []).length);
     }
+    if (vqNavBadgeEl) {
+      const activeVqLesson = getHighestUnlockedVqLesson();
+      vqNavBadgeEl.textContent = `L${activeVqLesson}`;
+    }
     if (mbnNotesBadgeEl) {
       const cnt = (progress.savedNotes || []).length;
       mbnNotesBadgeEl.textContent = String(cnt);
@@ -395,6 +426,24 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function openVocabQuiz(lessonId) {
+    stopSpeaking();
+    if (!progress.vocabQuiz) progress.vocabQuiz = defaultVocabQuiz();
+    const targetId = lessonId || progress.vocabQuiz.activeLessonId || 1;
+    if (!isVqLessonUnlocked(targetId)) {
+      showToast(`🔒 Bạn cần dò hết 100% từ vựng của Lesson ${targetId - 1} để mở khóa Lesson ${targetId}!`);
+      return;
+    }
+    progress.vocabQuiz.activeLessonId = targetId;
+    saveProgress();
+    currentView = "vocab-quiz";
+    vqCurrentIdx = 0;
+    closeMobileMenu();
+    updateSidebarAndProgress();
+    renderCurrentView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function renderCurrentView() {
     if (currentView === "dashboard") {
       renderDashboard();
@@ -402,8 +451,550 @@
       renderExamListening();
     } else if (currentView === "my-vocab") {
       renderMyVocabView();
+    } else if (currentView === "vocab-quiz") {
+      renderVocabQuizView();
     } else {
       renderLessonView();
+    }
+  }
+
+  // ---------- Dedicated Daily Vocab Quiz Helpers (6 words/day, random, full lesson) ----------
+  function getTodayKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function getVqPassedSet(lessonId) {
+    if (!progress.vocabQuiz) progress.vocabQuiz = defaultVocabQuiz();
+    return new Set(progress.vocabQuiz.passedByLesson[lessonId] || []);
+  }
+
+  function isVqLessonComplete(lessonId) {
+    const lesson = LESSONS.find((l) => l.id === lessonId);
+    if (!lesson || !lesson.vocab.length) return false;
+    return getVqPassedSet(lessonId).size >= lesson.vocab.length;
+  }
+
+  function isVqLessonUnlocked(lessonId) {
+    if (lessonId <= 1) return true;
+    return isVqLessonComplete(lessonId - 1);
+  }
+
+  function getHighestUnlockedVqLesson() {
+    let highest = 1;
+    LESSONS.forEach((l) => {
+      if (isVqLessonUnlocked(l.id)) highest = l.id;
+    });
+    return highest;
+  }
+
+  function ensureDailyVqBatch(lessonId, forceNewExtraBatch = false) {
+    const lesson = LESSONS.find((l) => l.id === lessonId);
+    if (!lesson) return null;
+    if (!progress.vocabQuiz) progress.vocabQuiz = defaultVocabQuiz();
+    const today = getTodayKey();
+    const passedSet = getVqPassedSet(lessonId);
+    const remaining = lesson.vocab.filter((v) => !passedSet.has(v.term));
+    let session = progress.vocabQuiz.dailyByLesson[lessonId];
+
+    if (forceNewExtraBatch || !session || session.date !== today) {
+      const picked = shuffleArray(remaining)
+        .slice(0, DAILY_VQ_QUOTA)
+        .map((v) => v.term);
+      session = {
+        date: today,
+        batch: picked,
+        passedToday: [],
+        roundsToday: (session && session.date === today ? (session.roundsToday || 1) + 1 : 1)
+      };
+      progress.vocabQuiz.dailyByLesson[lessonId] = session;
+      saveProgress();
+    }
+    return session;
+  }
+
+  function buildVqOptions(lesson, wordObj) {
+    const allVocab = LESSONS.flatMap((l) => l.vocab);
+    const sameLessonOthers = lesson.vocab.filter((v) => v.term !== wordObj.term);
+    const fallbackOthers = allVocab.filter((v) => v.term !== wordObj.term);
+
+    // Pick 3 distinct distractor IPAs
+    const ipaPool = shuffleArray(sameLessonOthers.concat(fallbackOthers))
+      .map((v) => v.ipa)
+      .filter((ipa) => ipa && ipa !== wordObj.ipa);
+    const uniqueIpas = [];
+    for (const ipa of ipaPool) {
+      if (!uniqueIpas.includes(ipa)) uniqueIpas.push(ipa);
+      if (uniqueIpas.length === 3) break;
+    }
+    const ipaOpts = shuffleArray([wordObj.ipa || "/—/", ...uniqueIpas]);
+
+    // Pick 3 distinct distractor Meanings
+    const meaningPool = shuffleArray(sameLessonOthers.concat(fallbackOthers))
+      .map((v) => v.meaning)
+      .filter((m) => m && m !== wordObj.meaning);
+    const uniqueMeanings = [];
+    for (const m of meaningPool) {
+      if (!uniqueMeanings.includes(m)) uniqueMeanings.push(m);
+      if (uniqueMeanings.length === 3) break;
+    }
+    const meaningOpts = shuffleArray([wordObj.meaning, ...uniqueMeanings]);
+
+    return { ipaOpts, meaningOpts };
+  }
+
+  function getOrInitWordState(lesson, wordObj) {
+    const key = `${lesson.id}::${wordObj.term}`;
+    if (!vqWordState[key]) {
+      const { ipaOpts, meaningOpts } = buildVqOptions(lesson, wordObj);
+      vqWordState[key] = {
+        step: 1, // 1 = IPA + Meaning check, 2 = Spelling check (term hidden)
+        selIpa: null,
+        selMeaning: null,
+        ipaOpts,
+        meaningOpts,
+        step1Error: "",
+        spellValue: "",
+        spellError: ""
+      };
+    }
+    return vqWordState[key];
+  }
+
+  function isSpellingMatch(input, targetTerm) {
+    const clean = (s) =>
+      String(s || "")
+        .toLowerCase()
+        .replace(/[’'`]/g, "'")
+        .replace(/\s+/g, " ")
+        .trim();
+    const got = clean(input);
+    if (!got) return false;
+    const exact = clean(targetTerm);
+    if (got === exact) return true;
+    // Also accept without parenthetical notes or "= alias"
+    const parts = exact
+      .split("=")
+      .map((p) => clean(p.replace(/\(.*?\)/g, "")))
+      .filter(Boolean);
+    if (parts.some((p) => p === got)) return true;
+    // Accept without leading "to "
+    if (parts.some((p) => p.replace(/^to\s+/, "") === got.replace(/^to\s+/, ""))) return true;
+    return false;
+  }
+
+  function renderVocabQuizView() {
+    if (!progress.vocabQuiz) progress.vocabQuiz = defaultVocabQuiz();
+    let lessonId = progress.vocabQuiz.activeLessonId || 1;
+    if (!isVqLessonUnlocked(lessonId)) {
+      lessonId = getHighestUnlockedVqLesson();
+      progress.vocabQuiz.activeLessonId = lessonId;
+      saveProgress();
+    }
+
+    const lesson = LESSONS.find((l) => l.id === lessonId) || LESSONS[0];
+    const totalWords = lesson.vocab.length;
+    const passedSet = getVqPassedSet(lesson.id);
+    const passedCount = passedSet.size;
+    const remainingCount = Math.max(0, totalWords - passedCount);
+    const lessonPct = totalWords ? Math.round((passedCount / totalWords) * 100) : 0;
+    const lessonDone = isVqLessonComplete(lesson.id);
+
+    breadcrumbEl.textContent = `Dò từ vựng (6 từ/ngày) — Lesson ${lesson.number}: ${lesson.title}`;
+
+    const session = lessonDone ? null : ensureDailyVqBatch(lesson.id, false);
+    const batch = session ? session.batch : [];
+    const passedTodaySet = new Set(session ? session.passedToday : []);
+    const batchDone = !lessonDone && batch.length > 0 && batch.every((t) => passedTodaySet.has(t));
+
+    // Auto-advance vqCurrentIdx to first unfinished word in batch
+    if (!lessonDone && !batchDone && batch.length) {
+      if (vqCurrentIdx >= batch.length || passedTodaySet.has(batch[vqCurrentIdx])) {
+        const firstPending = batch.findIndex((t) => !passedTodaySet.has(t));
+        vqCurrentIdx = firstPending >= 0 ? firstPending : 0;
+      }
+    }
+
+    const daysLeft = Math.ceil(remainingCount / DAILY_VQ_QUOTA);
+
+    // Build main body card
+    let quizBodyHtml = "";
+    if (lessonDone) {
+      const hasNext = lesson.id < LESSONS.length;
+      quizBodyHtml = `
+        <div class="lesson-unlock-banner" style="margin-bottom:0;">
+          <div>
+            <h3>🏆 Tuyệt vời! Bạn đã dò hết ${totalWords}/${totalWords} từ của Lesson ${lesson.number}!</h3>
+            <p>${
+              hasNext
+                ? `Lesson ${lesson.number + 1} đã được mở khóa trong mục Dò từ vựng. Hãy tiếp tục chinh phục bài mới!`
+                : `Bạn đã dò thuộc toàn bộ từ vựng của cả 8 Lesson Tiếng Anh Hàng Hải!`
+            }</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${
+              hasNext
+                ? `<button class="btn-ghost" id="vq-next-lesson-btn" style="background:#fff;color:#065f46;border:none">Sang dò Lesson ${lesson.number + 1} →</button>`
+                : ""
+            }
+            <button class="btn-ghost btn-sm" id="vq-reset-lesson-btn" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.3)">↺ Dò lại Lesson ${lesson.number}</button>
+          </div>
+        </div>
+      `;
+    } else if (batchDone) {
+      quizBodyHtml = `
+        <div class="vq-question-card" style="text-align:center;padding:28px 20px;">
+          <div style="font-size:42px;margin-bottom:8px;">🎉</div>
+          <h3 style="font-size:19px;color:var(--navy-900);margin-bottom:6px;">
+            Hoàn thành mục tiêu ${batch.length}/${batch.length} từ hôm nay (${getTodayKey()})!
+          </h3>
+          <p style="font-size:14px;color:var(--slate-500);max-width:520px;margin:0 auto 18px;">
+            Bạn đã dò được <strong>${passedCount}/${totalWords} từ</strong> của Lesson ${lesson.number}.
+            Còn lại <strong>${remainingCount} từ</strong> (dự kiến khoảng ${daysLeft} ngày nữa sẽ dò hết để qua Lesson ${lesson.number + 1}).
+            Hãy quay lại vào ngày mai để dò 6 từ ngẫu nhiên tiếp theo!
+          </p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn-primary" id="vq-extra-batch-btn">⚡ Dò thêm 6 từ nữa ngay hôm nay</button>
+            <button class="btn-ghost" id="vq-goto-notes-btn">📝 Xem Sổ từ vựng của tôi</button>
+          </div>
+        </div>
+      `;
+    } else if (batch.length) {
+      const currentTerm = batch[vqCurrentIdx];
+      const wordObj = lesson.vocab.find((v) => v.term === currentTerm) || lesson.vocab[0];
+      const ws = getOrInitWordState(lesson, wordObj);
+      const isPassedCurrent = passedTodaySet.has(wordObj.term);
+
+      quizBodyHtml = `
+        <div class="vq-question-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <strong style="color:var(--navy-900);font-size:14px;">📅 Đợt dò hôm nay (${passedTodaySet.size}/${batch.length} từ đã đạt)</strong>
+            <button class="btn-ghost btn-sm" id="vq-pin-word-btn">📌 Lưu từ này vào Sổ từ vựng</button>
+          </div>
+
+          <div class="vq-word-dots">
+            ${batch
+              .map((t, idx) => {
+                const isDone = passedTodaySet.has(t);
+                const isCur = idx === vqCurrentIdx;
+                return `<button class="vq-dot ${isDone ? "passed" : ""} ${isCur ? "current" : ""}" data-vq-dot="${idx}" title="Từ ${idx + 1}/${batch.length}">
+                  ${isDone ? "✓" : idx + 1}
+                </button>`;
+              })
+              .join("")}
+          </div>
+
+          ${
+            ws.step === 1
+              ? `
+            <div style="background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:1px solid #bae6fd;border-radius:14px;padding:18px;margin-bottom:16px;text-align:center;">
+              <div style="font-size:11.5px;font-weight:700;color:var(--ocean-600);text-transform:uppercase;letter-spacing:0.06em;">
+                BƯỚC 1/2 • KIỂM TRA PHIÊN ÂM IPA &amp; NGHĨA TIẾNG VIỆT
+              </div>
+              <div style="font-size:24px;font-weight:800;color:var(--navy-900);margin:8px 0;">
+                ${escapeHtml(wordObj.term)}
+              </div>
+              <button class="btn-primary btn-sm" id="vq-speak-btn">🔊 Nghe phát âm</button>
+            </div>
+
+            <div class="vq-section-box">
+              <div class="vq-section-title">
+                <span>1. Chọn phiên âm IPA đúng của từ trên:</span>
+                <span style="font-size:11.5px;color:var(--slate-500)">IPA</span>
+              </div>
+              <div class="vq-choices-grid">
+                ${ws.ipaOpts
+                  .map(
+                    (ipa, i) => `
+                  <button class="vq-choice-btn ipa-choice ${ws.selIpa === ipa ? "selected" : ""}" data-pick-ipa="${i}">
+                    ${escapeHtml(ipa)}
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="vq-section-box">
+              <div class="vq-section-title">
+                <span>2. Chọn nghĩa tiếng Việt đúng:</span>
+                <span style="font-size:11.5px;color:var(--slate-500)">Nghĩa</span>
+              </div>
+              <div class="vq-choices-grid">
+                ${ws.meaningOpts
+                  .map(
+                    (m, i) => `
+                  <button class="vq-choice-btn ${ws.selMeaning === m ? "selected" : ""}" data-pick-meaning="${i}">
+                    ${escapeHtml(m)}
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            ${ws.step1Error ? `<div style="color:#e11d48;font-size:13.5px;font-weight:700;margin-bottom:12px;">❌ ${escapeHtml(ws.step1Error)}</div>` : ""}
+
+            <button class="btn-primary" id="vq-check-step1-btn" style="width:100%;">
+              ✓ Kiểm tra IPA &amp; Nghĩa → Sang Bước 2 (Gõ từ vựng)
+            </button>
+          `
+              : `
+            <div style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1px solid #6ee7b7;border-radius:14px;padding:18px;margin-bottom:16px;text-align:center;">
+              <div style="font-size:11.5px;font-weight:700;color:#065f46;text-transform:uppercase;letter-spacing:0.06em;">
+                BƯỚC 2/2 • GÕ LẠI TỪ VỰNG TIẾNG ANH (ĐÃ ẨN TỪ GỐC)
+              </div>
+              <div style="font-size:19px;font-weight:800;color:var(--navy-900);margin:8px 0 4px;">
+                ${escapeHtml(wordObj.meaning)}
+              </div>
+              ${wordObj.ipa ? `<div class="vocab-ipa" style="margin-bottom:10px;">${escapeHtml(wordObj.ipa)}</div>` : ""}
+              <div>
+                <button class="btn-primary btn-sm" id="vq-speak-btn">🔊 Nghe lại phát âm</button>
+              </div>
+            </div>
+
+            <div class="vq-section-box">
+              <div class="vq-section-title">
+                <span>3. Gõ chính xác từ / cụm từ tiếng Anh tương ứng:</span>
+                <span style="font-size:11.5px;color:var(--slate-500)">Gợi ý: ${escapeHtml(wordObj.term.charAt(0))}... (${wordObj.term.length} ký tự)</span>
+              </div>
+              <input
+                type="text"
+                class="vq-spell-input ${ws.spellError ? "is-wrong" : ""}"
+                id="vq-spell-input"
+                value="${escapeHtml(ws.spellValue || "")}"
+                placeholder="Gõ từ tiếng Anh tại đây..."
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+              />
+              ${ws.spellError ? `<div style="color:#e11d48;font-size:13px;font-weight:700;margin-top:8px;">❌ ${escapeHtml(ws.spellError)}</div>` : ""}
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-success" id="vq-check-step2-btn" style="flex:1;">
+                ✓ Xác nhận từ vựng ${isPassedCurrent ? "(Đã đạt)" : ""}
+              </button>
+              <button class="btn-ghost btn-sm" id="vq-show-spell-hint-btn">👁 Xem đáp án</button>
+            </div>
+          `
+          }
+        </div>
+      `;
+    }
+
+    mainContent.innerHTML = `
+      <div class="panel">
+        <div class="panel-title">🎯 Dò từ vựng, Phiên âm IPA &amp; Nghĩa (6 từ ngẫu nhiên / ngày)</div>
+        <div class="panel-sub">
+          Mục kiểm tra độc lập cho từng Lesson. Mỗi ngày hệ thống bốc ngẫu nhiên <strong>6 từ chưa thuộc</strong> — kiểm tra đủ <strong>IPA + Nghĩa + Gõ chính tả</strong>. Khi dò hết 100% từ của Lesson hiện tại mới mở khóa sang Lesson tiếp theo!
+        </div>
+
+        <div class="vq-lesson-strip">
+          ${LESSONS.map((l) => {
+            const unlocked = isVqLessonUnlocked(l.id);
+            const done = isVqLessonComplete(l.id);
+            const cnt = getVqPassedSet(l.id).size;
+            const tot = l.vocab.length;
+            const active = l.id === lesson.id;
+            return `
+              <button class="vq-lesson-pill ${active ? "active" : ""} ${done ? "done" : ""} ${!unlocked ? "locked" : ""}" data-vq-lesson="${l.id}">
+                <span>${!unlocked ? "🔒" : done ? "✅" : l.icon}</span>
+                <span>L${l.number} (${cnt}/${tot})</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="vq-progress-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div style="font-size:12px;color:#93c5fd;font-weight:700;">LESSON ${lesson.number} • ${escapeHtml(lesson.titleVi.toUpperCase())}</div>
+              <h2 style="font-size:19px;font-weight:800;margin-top:2px;">${lesson.icon} ${escapeHtml(lesson.title)}</h2>
+            </div>
+            <div style="font-size:22px;font-weight:800;color:#38bdf8;">${lessonPct}%</div>
+          </div>
+          <div class="progress-bar-track" style="margin-top:12px;height:9px;">
+            <div class="progress-bar-fill" style="width:${lessonPct}%"></div>
+          </div>
+          <div class="vq-progress-meta">
+            <span class="vq-stat-chip">✅ Đã dò thuộc: ${passedCount}/${totalWords} từ</span>
+            <span class="vq-stat-chip">⏳ Còn lại: ${remainingCount} từ</span>
+            <span class="vq-stat-chip">📅 Chỉ tiêu: 6 từ ngẫu nhiên / ngày</span>
+          </div>
+        </div>
+
+        ${quizBodyHtml}
+      </div>
+    `;
+
+    // Wire lesson switcher pills
+    mainContent.querySelectorAll("[data-vq-lesson]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openVocabQuiz(Number(btn.dataset.vqLesson));
+      });
+    });
+
+    const nextLessonBtn = document.getElementById("vq-next-lesson-btn");
+    if (nextLessonBtn) {
+      nextLessonBtn.addEventListener("click", () => openVocabQuiz(lesson.id + 1));
+    }
+
+    const resetLessonBtn = document.getElementById("vq-reset-lesson-btn");
+    if (resetLessonBtn) {
+      resetLessonBtn.addEventListener("click", () => {
+        if (window.confirm(`Bạn muốn xóa kết quả dò từ của Lesson ${lesson.number} để dò lại từ đầu?`)) {
+          progress.vocabQuiz.passedByLesson[lesson.id] = [];
+          delete progress.vocabQuiz.dailyByLesson[lesson.id];
+          vqWordState = {};
+          saveProgress();
+          updateSidebarAndProgress();
+          renderVocabQuizView();
+        }
+      });
+    }
+
+    const extraBatchBtn = document.getElementById("vq-extra-batch-btn");
+    if (extraBatchBtn) {
+      extraBatchBtn.addEventListener("click", () => {
+        ensureDailyVqBatch(lesson.id, true);
+        vqCurrentIdx = 0;
+        renderVocabQuizView();
+        showToast("⚡ Đã bốc thêm 6 từ ngẫu nhiên tiếp theo!");
+      });
+    }
+
+    const gotoNotesBtn = document.getElementById("vq-goto-notes-btn");
+    if (gotoNotesBtn) gotoNotesBtn.addEventListener("click", openMyVocab);
+
+    if (!lessonDone && !batchDone && batch.length) {
+      const currentTerm = batch[vqCurrentIdx];
+      const wordObj = lesson.vocab.find((v) => v.term === currentTerm) || lesson.vocab[0];
+      const ws = getOrInitWordState(lesson, wordObj);
+
+      mainContent.querySelectorAll("[data-vq-dot]").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          vqCurrentIdx = Number(dot.dataset.vqDot);
+          renderVocabQuizView();
+        });
+      });
+
+      const speakBtn = document.getElementById("vq-speak-btn");
+      if (speakBtn) speakBtn.addEventListener("click", () => speakText(wordObj.term));
+
+      const pinBtn = document.getElementById("vq-pin-word-btn");
+      if (pinBtn) {
+        pinBtn.addEventListener("click", () => {
+          const added = addSavedNote({
+            term: wordObj.term,
+            ipa: wordObj.ipa,
+            meaning: wordObj.meaning,
+            lessonId: lesson.id,
+            lessonTitle: `Lesson ${lesson.number}: ${lesson.title}`,
+            sourceText: "Dò từ vựng (6 từ/ngày)",
+            note: "Lưu lại khi dò từ vựng"
+          });
+          showToast(added ? `📌 Đã lưu "${wordObj.term}" vào Sổ từ vựng!` : `"${wordObj.term}" đã có trong Sổ từ vựng.`);
+        });
+      }
+
+      if (ws.step === 1) {
+        mainContent.querySelectorAll("[data-pick-ipa]").forEach((b) => {
+          b.addEventListener("click", () => {
+            ws.selIpa = ws.ipaOpts[Number(b.dataset.pickIpa)];
+            ws.step1Error = "";
+            renderVocabQuizView();
+          });
+        });
+        mainContent.querySelectorAll("[data-pick-meaning]").forEach((b) => {
+          b.addEventListener("click", () => {
+            ws.selMeaning = ws.meaningOpts[Number(b.dataset.pickMeaning)];
+            ws.step1Error = "";
+            renderVocabQuizView();
+          });
+        });
+        document.getElementById("vq-check-step1-btn").addEventListener("click", () => {
+          if (!ws.selIpa || !ws.selMeaning) {
+            ws.step1Error = "Vui lòng chọn cả Phiên âm IPA và Nghĩa tiếng Việt!";
+            renderVocabQuizView();
+            return;
+          }
+          const ipaOk = ws.selIpa === (wordObj.ipa || "/—/");
+          const meaningOk = ws.selMeaning === wordObj.meaning;
+          if (!ipaOk && !meaningOk) {
+            ws.step1Error = "Cả Phiên âm IPA và Nghĩa tiếng Việt đều chưa đúng. Hãy thử lại!";
+            renderVocabQuizView();
+          } else if (!ipaOk) {
+            ws.step1Error = "Nghĩa đúng rồi, nhưng Phiên âm IPA chưa chính xác. Chọn lại nhé!";
+            renderVocabQuizView();
+          } else if (!meaningOk) {
+            ws.step1Error = "Phiên âm IPA đúng rồi, nhưng Nghĩa tiếng Việt chưa chính xác. Chọn lại nhé!";
+            renderVocabQuizView();
+          } else {
+            ws.step = 2;
+            ws.step1Error = "";
+            renderVocabQuizView();
+            const spellInp = document.getElementById("vq-spell-input");
+            if (spellInp) spellInp.focus();
+          }
+        });
+      } else {
+        const spellInp = document.getElementById("vq-spell-input");
+        const submitStep2 = () => {
+          const val = spellInp ? spellInp.value : "";
+          ws.spellValue = val;
+          if (isSpellingMatch(val, wordObj.term)) {
+            ws.spellError = "";
+            // Record passed!
+            if (!progress.vocabQuiz.passedByLesson[lesson.id].includes(wordObj.term)) {
+              progress.vocabQuiz.passedByLesson[lesson.id].push(wordObj.term);
+            }
+            if (!session.passedToday.includes(wordObj.term)) {
+              session.passedToday.push(wordObj.term);
+            }
+            delete vqWordState[`${lesson.id}::${wordObj.term}`];
+            saveProgress();
+            updateSidebarAndProgress();
+
+            if (isVqLessonComplete(lesson.id)) {
+              showToast(`🏆 Đã dò hết 100% từ vựng Lesson ${lesson.number}!`);
+            } else {
+              showToast(`✅ Chính xác! "${wordObj.term}" đã được ghi nhận!`);
+            }
+            renderVocabQuizView();
+          } else {
+            ws.spellError = "Chính tả chưa đúng, hãy nghe lại hoặc kiểm tra kỹ từng chữ cái nhé!";
+            renderVocabQuizView();
+            const inp2 = document.getElementById("vq-spell-input");
+            if (inp2) inp2.focus();
+          }
+        };
+
+        document.getElementById("vq-check-step2-btn").addEventListener("click", submitStep2);
+        if (spellInp) {
+          spellInp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              submitStep2();
+            }
+          });
+        }
+        document.getElementById("vq-show-spell-hint-btn").addEventListener("click", () => {
+          showToast(`💡 Đáp án: ${wordObj.term}`);
+        });
+      }
     }
   }
 
@@ -1894,6 +2485,7 @@
       if (btn.dataset.view === "dashboard") openDashboard();
       else if (btn.dataset.view === "exam-listening") openExamListening();
       else if (btn.dataset.view === "my-vocab") openMyVocab();
+      else if (btn.dataset.view === "vocab-quiz") openVocabQuiz();
     });
   });
 
@@ -1903,6 +2495,7 @@
         const target = btn.dataset.mbn;
         if (target === "dashboard") openDashboard();
         else if (target === "lesson") openLesson(currentLessonId, currentSkill);
+        else if (target === "vocab-quiz") openVocabQuiz();
         else if (target === "exam-listening") openExamListening();
         else if (target === "my-vocab") openMyVocab();
         else if (target === "menu") {
