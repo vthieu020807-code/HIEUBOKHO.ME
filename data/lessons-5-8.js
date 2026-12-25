@@ -155,46 +155,309 @@ window.LESSONS_5_8 = [
       {
         title: "Dialogue 1: Opening Hatches & Slinging Cases",
         lines: [
-          { speaker: "Second mate", text: "Please tell your men to open this hatch. Let them fold the tarpaulins and stow them over there. Stow the hatch boards near the hatch in accordance with their numbers." },
-          { speaker: "Foreman", text: "Shall we start discharging right away?" },
-          { speaker: "Second mate", text: "No, wait a little. Let the surveyor examine the hatches first. We shall sling exactly 20 cases for each draft. Please instruct your shore tallymen to check each draft and the marking too." },
-          { speaker: "Foreman", text: "Shall we start from this stack?" },
-          { speaker: "Second mate", text: "Yes, begin with the upper tier. Tell your men to handle these cases with care. Top uppermost." },
-          { speaker: "Foreman", text: "Everything will be shipshape, Sir. Hold taut the guy! Lower the sling! Under below!" }
+          {
+            speaker: "Second mate",
+            text: "Please tell your men to open this hatch. Let them fold the tarpaulins and stow them over there. Stow the hatch boards near the hatch in accordance with their numbers.",
+            en: "Please tell your men to open this hatch. Let them fold the tarpaulins and stow them over there. Stow the hatch boards near the hatch in accordance with their numbers.",
+            vi: "Xin anh bảo công nhân mở miệng hầm này ra. Cho họ gấp các tấm bạt dầu và xếp gọn đằng kia. Xếp ván nắp hầm gần miệng hầm theo đúng số thứ tự."
+          },
+          {
+            speaker: "Foreman",
+            text: "Shall we start discharging right away?",
+            en: "Shall we start discharging right away?",
+            vi: "Chúng tôi có thể bắt đầu dỡ hàng ngay bây giờ không?"
+          },
+          {
+            speaker: "Second mate",
+            text: "No, wait a little. Let the surveyor examine the hatches first. We shall sling exactly 20 cases for each draft. Please instruct your shore tallymen to check each draft and the marking too.",
+            en: "No, wait a little. Let the surveyor examine the hatches first. We shall sling exactly 20 cases for each draft. Please instruct your shore tallymen to check each draft and the marking too.",
+            vi: "Không, chờ một chút. Hãy để giám định viên kiểm tra miệng hầm trước đã. Chúng ta sẽ cẩu đúng 20 kiện cho mỗi mã hàng. Xin dặn nhân viên kiểm đếm trên bờ kiểm tra từng mã hàng và cả ký mã hiệu nữa."
+          },
+          {
+            speaker: "Foreman",
+            text: "Shall we start from this stack?",
+            en: "Shall we start from this stack?",
+            vi: "Chúng tôi bắt đầu từ chồng hàng này chứ?"
+          },
+          {
+            speaker: "Second mate",
+            text: "Yes, begin with the upper tier. Tell your men to handle these cases with care. Top uppermost.",
+            en: "Yes, begin with the upper tier. Tell your men to handle these cases with care. Top uppermost.",
+            vi: "Đúng rồi, bắt đầu từ tầng trên. Dặn công nhân bốc xếp các kiện này thật cẩn thận. Mặt trên luôn hướng lên trên."
+          },
+          {
+            speaker: "Foreman",
+            text: "Everything will be shipshape, Sir. Hold taut the guy! Lower the sling! Under below!",
+            en: "Everything will be shipshape, Sir. Hold taut the guy! Lower the sling! Under below!",
+            vi: "Mọi thứ sẽ gọn gàng đâu vào đấy, thưa Sĩ quan. Giữ căng dây chằng cần! Hạ dây cẩu! Chú ý phía dưới!"
+          },
+          {
+            speaker: "Second mate",
+            text: "Good. Before the winchman hoists the next draft, tell the hatch-man to check that the sling is evenly balanced and clears the hatch coaming.",
+            en: "Good. Before the winchman hoists the next draft, tell the hatch-man to check that the sling is evenly balanced and clears the hatch coaming.",
+            vi: "Tốt. Trước khi lái tời kéo mã hàng tiếp theo, bảo công nhân tín hiệu miệng hầm kiểm tra dây cẩu cân bằng và không vướng vào thành miệng hầm."
+          },
+          {
+            speaker: "Foreman",
+            text: "Understood, Sir. The hatch-man is watching the coaming closely. By the way, is Hold No. 3 clean and dry for the next parcel after this discharge?",
+            en: "Understood, Sir. The hatch-man is watching the coaming closely. By the way, is Hold No. 3 clean and dry for the next parcel after this discharge?",
+            vi: "Rõ rồi, thưa Sĩ quan. Công nhân tín hiệu đang quan sát kỹ thành hầm. Nhân tiện, Hầm số 3 đã sạch và khô để nhận lô hàng tiếp theo sau khi dỡ xong chưa?"
+          },
+          {
+            speaker: "Second mate",
+            text: "Yes, we swept the bilges and laid fresh wooden dunnage athwartships this morning. Please make sure your stevedores do not walk over the fragile crates in the wing.",
+            en: "Yes, we swept the bilges and laid fresh wooden dunnage athwartships this morning. Please make sure your stevedores do not walk over the fragile crates in the wing.",
+            vi: "Rồi, sáng nay chúng tôi đã vệ sinh hố la-canh và lót gỗ chèn mới theo chiều ngang tàu. Nhớ dặn công nhân không bước lên các sọt hàng dễ vỡ ở hai bên mạn hầm."
+          },
+          {
+            speaker: "Foreman",
+            text: "I will caution the gang right away. How many stevedores would you like down in the lower hold once the upper tier is cleared?",
+            en: "I will caution the gang right away. How many stevedores would you like down in the lower hold once the upper tier is cleared?",
+            vi: "Tôi sẽ nhắc nhở cả tổ ngay. Sĩ quan muốn bố trí bao nhiêu công nhân xuống hầm dưới sau khi dỡ xong tầng trên?"
+          },
+          {
+            speaker: "Second mate",
+            text: "Eight ordinary stevedores will be plenty, provided two winchmen stay alert at the controls. Take every precaution to prevent injuries during cargo handling.",
+            en: "Eight ordinary stevedores will be plenty, provided two winchmen stay alert at the controls. Take every precaution to prevent injuries during cargo handling.",
+            vi: "Tám công nhân bốc xếp là đủ, miễn là hai lái tời luôn tập trung điều khiển. Hãy thực hiện mọi biện pháp đề phòng để tránh tai nạn trong khi làm hàng."
+          },
+          {
+            speaker: "Foreman",
+            text: "Aye, Sir. Safety comes first. We will keep the drafts steady at 20 cases and report immediately if we spot any damaged packing.",
+            en: "Aye, Sir. Safety comes first. We will keep the drafts steady at 20 cases and report immediately if we spot any damaged packing.",
+            vi: "Rõ, thưa Sĩ quan. An toàn là trên hết. Chúng tôi sẽ giữ đều mỗi mã 20 kiện và báo cáo ngay nếu phát hiện bao bì hư hỏng."
+          }
         ]
       },
       {
         title: "Dialogue 2: Soiled/Torn Bags, Sweepings & Cluster Light",
         lines: [
-          { speaker: "Hatchman", text: "These bags are badly soiled. We've put them aside. We've put aside 10 torn bags, too." },
-          { speaker: "Second mate", text: "It's all right with the soiled bags — they were specified in the bill of lading. Have the 10 torn bags sewn up and send them away in a separate draft. Collect all the sweepings carefully." },
-          { speaker: "Hatchman", text: "By the way, one cargo cluster light went out. It's rather dark to work here." },
-          { speaker: "Second mate", text: "I'll send you an electrician right away. When will you break for dinner and resume your work?" },
-          { speaker: "Hatchman", text: "At noon, and resume at 1 o'clock. Shall we handle this parcel of bales?" },
-          { speaker: "Second mate", text: "Yes, certainly. However, do not forget to remove the dunnage and separation cloth first." }
+          {
+            speaker: "Hatchman",
+            text: "These bags are badly soiled. We've put them aside. We've put aside 10 torn bags, too.",
+            en: "These bags are badly soiled. We've put them aside. We've put aside 10 torn bags, too.",
+            vi: "Mấy bao này bị dính bẩn nặng. Chúng tôi đã để riêng ra. Chúng tôi cũng để riêng 10 bao bị rách nữa."
+          },
+          {
+            speaker: "Second mate",
+            text: "It's all right with the soiled bags — they were specified in the bill of lading. Have the 10 torn bags sewn up and send them away in a separate draft. Collect all the sweepings carefully.",
+            en: "It's all right with the soiled bags — they were specified in the bill of lading. Have the 10 torn bags sewn up and send them away in a separate draft. Collect all the sweepings carefully.",
+            vi: "Các bao bị bẩn thì không sao — chúng đã được ghi rõ trong vận đơn. Hãy khâu 10 bao rách lại và cẩu lên bờ theo một mã hàng riêng. Quét gom toàn bộ hàng rơi vãi thật cẩn thận."
+          },
+          {
+            speaker: "Hatchman",
+            text: "By the way, one cargo cluster light went out. It's rather dark to work here.",
+            en: "By the way, one cargo cluster light went out. It's rather dark to work here.",
+            vi: "Nhân tiện, có một đèn chùm làm hàng bị tắt rồi. Ở đây khá tối để làm việc."
+          },
+          {
+            speaker: "Second mate",
+            text: "I'll send you an electrician right away. When will you break for dinner and resume your work?",
+            en: "I'll send you an electrician right away. When will you break for dinner and resume your work?",
+            vi: "Tôi sẽ cử thợ điện xuống ngay. Khi nào các anh nghỉ ăn trưa và làm việc trở lại?"
+          },
+          {
+            speaker: "Hatchman",
+            text: "At noon, and resume at 1 o'clock. Shall we handle this parcel of bales?",
+            en: "At noon, and resume at 1 o'clock. Shall we handle this parcel of bales?",
+            vi: "Lúc 12 giờ trưa, và 1 giờ chiều làm lại. Chúng tôi có làm tiếp lô kiện hàng ép này không?"
+          },
+          {
+            speaker: "Second mate",
+            text: "Yes, certainly. However, do not forget to remove the dunnage and separation cloth first.",
+            en: "Yes, certainly. However, do not forget to remove the dunnage and separation cloth first.",
+            vi: "Tất nhiên rồi. Tuy nhiên, đừng quên dọn lớp gỗ chèn lót và vải ngăn cách ra trước nhé."
+          },
+          {
+            speaker: "Hatchman",
+            text: "Right away, Sir. Should we put the sweepings into the spare empty bags by the bulkhead?",
+            en: "Right away, Sir. Should we put the sweepings into the spare empty bags by the bulkhead?",
+            vi: "Làm ngay thưa Sĩ quan. Chúng tôi cho hàng rơi vãi vào các bao rỗng dự phòng cạnh vách ngăn phải không?"
+          },
+          {
+            speaker: "Second mate",
+            text: "Yes, pack them cleanly and keep a strict count so there is no suspicion of pilfering. Ask the shore tallyman to note the exact number of sweepings bags.",
+            en: "Yes, pack them cleanly and keep a strict count so there is no suspicion of pilfering. Ask the shore tallyman to note the exact number of sweepings bags.",
+            vi: "Đúng rồi, đóng gói sạch sẽ và đếm thật kỹ để tránh nghi ngờ ăn cắp vặt. Bảo nhân viên kiểm đếm trên bờ ghi rõ số bao hàng rơi vãi."
+          },
+          {
+            speaker: "Hatchman",
+            text: "Will do, Sir. Also, two of the rope slings look slightly frayed after handling the heavy bales.",
+            en: "Will do, Sir. Also, two of the rope slings look slightly frayed after handling the heavy bales.",
+            vi: "Tôi sẽ làm ngay. Ngoài ra, có hai dây cẩu thừng hơi bị sờn sau khi cẩu các kiện hàng nặng."
+          },
+          {
+            speaker: "Second mate",
+            text: "Stop using those frayed slings immediately and replace them with sound ones from the deck locker. We cannot risk a draft parting overhead.",
+            en: "Stop using those frayed slings immediately and replace them with sound ones from the deck locker. We cannot risk a draft parting overhead.",
+            vi: "Ngừng sử dụng các dây cẩu bị sờn đó ngay lập tức và thay bằng dây chắc chắn từ kho boong. Chúng ta không thể mạo hiểm để đứt dây khi mã hàng đang treo trên cao."
+          },
+          {
+            speaker: "Hatchman",
+            text: "Good call, Sir. The sky is clouding over — should we stand by to cover the hatch during the noon break?",
+            en: "Good call, Sir. The sky is clouding over — should we stand by to cover the hatch during the noon break?",
+            vi: "Rất chính xác, thưa Sĩ quan. Trời đang kéo mây — chúng tôi có nên sẵn sàng đậy nắp hầm trong giờ nghỉ trưa không?"
+          },
+          {
+            speaker: "Second mate",
+            text: "Definitely. Keep the tarpaulins handy and close the hatch at once if rain starts, because perishable and bagged commodities must stay completely dry.",
+            en: "Definitely. Keep the tarpaulins handy and close the hatch at once if rain starts, because perishable and bagged commodities must stay completely dry.",
+            vi: "Chắc chắn rồi. Để sẵn vải bạt dầu và đóng hầm ngay nếu trời bắt đầu mưa, vì hàng dễ hỏng và hàng đóng bao phải được giữ khô hoàn toàn."
+          }
         ]
       },
       {
         title: "Dialogue 3: Rejecting Damaged Packing & Indistinct Marks",
         lines: [
-          { speaker: "Second mate", text: "I'm afraid I cannot accept these four cases. Three of them have been tampered with, and one is badly broken." },
-          { speaker: "Shipper's rep", text: "All right. We'll replace them with new ones." },
-          { speaker: "Second mate", text: "These barrels are leaky; they must be hooped afresh. Regarding these packages, the packing has been tampered with." },
-          { speaker: "Shipper's rep", text: "All right. We'll put these packages aside and have them reconditioned." },
-          { speaker: "Second mate", text: "I'd like you to secure labels to these small packages, and these marks are indistinct — the marking should be done anew." },
-          { speaker: "Shipper's rep", text: "We'll attend to that at once. Any more remarks?" },
-          { speaker: "Second mate", text: "No, the rest of the cargo is OK. You may start loading." }
+          {
+            speaker: "Second mate",
+            text: "I'm afraid I cannot accept these four cases. Three of them have been tampered with, and one is badly broken.",
+            en: "I'm afraid I cannot accept these four cases. Three of them have been tampered with, and one is badly broken.",
+            vi: "Tôi e rằng không thể nhận bốn kiện hàng này. Ba kiện có dấu hiệu bị cạy mở, còn một kiện bị vỡ nặng."
+          },
+          {
+            speaker: "Shipper's rep",
+            text: "All right. We'll replace them with new ones.",
+            en: "All right. We'll replace them with new ones.",
+            vi: "Được rồi. Chúng tôi sẽ thay thế chúng bằng các kiện mới."
+          },
+          {
+            speaker: "Second mate",
+            text: "These barrels are leaky; they must be hooped afresh. Regarding these packages, the packing has been tampered with.",
+            en: "These barrels are leaky; they must be hooped afresh. Regarding these packages, the packing has been tampered with.",
+            vi: "Mấy thùng phuy này bị rò chảy; chúng phải được đóng đai lại. Còn mấy kiện hàng này thì bao bì đã bị cạy mở."
+          },
+          {
+            speaker: "Shipper's rep",
+            text: "All right. We'll put these packages aside and have them reconditioned.",
+            en: "All right. We'll put these packages aside and have them reconditioned.",
+            vi: "Được rồi. Chúng tôi sẽ để riêng các kiện này sang một bên và đóng gói sửa chữa lại."
+          },
+          {
+            speaker: "Second mate",
+            text: "I'd like you to secure labels to these small packages, and these marks are indistinct — the marking should be done anew.",
+            en: "I'd like you to secure labels to these small packages, and these marks are indistinct — the marking should be done anew.",
+            vi: "Tôi muốn ông gắn nhãn chắc chắn vào các kiện nhỏ này, và các ký hiệu ở đây bị mờ — cần kẻ lại ký mã hiệu mới."
+          },
+          {
+            speaker: "Shipper's rep",
+            text: "We'll attend to that at once. Any more remarks?",
+            en: "We'll attend to that at once. Any more remarks?",
+            vi: "Chúng tôi sẽ xử lý việc đó ngay lập tức. Còn ghi chú nào nữa không?"
+          },
+          {
+            speaker: "Second mate",
+            text: "No, the rest of the cargo is OK. You may start loading.",
+            en: "No, the rest of the cargo is OK. You may start loading.",
+            vi: "Không, phần hàng còn lại đều đạt yêu cầu. Các ông có thể bắt đầu xếp hàng."
+          },
+          {
+            speaker: "Shipper's rep",
+            text: "Thank you. What if our workshop cannot recondition those two wooden crates before the ship sails tonight?",
+            en: "Thank you. What if our workshop cannot recondition those two wooden crates before the ship sails tonight?",
+            vi: "Cảm ơn ông. Nếu xưởng của chúng tôi không kịp đóng gói lại hai sọt gỗ kia trước khi tàu rời cảng tối nay thì sao?"
+          },
+          {
+            speaker: "Second mate",
+            text: "Packed goods must be received on board only in sound packing. However, we may accept them on condition that you agree to the clause 'Shipped in damaged condition' endorsed on the bill of lading.",
+            en: "Packed goods must be received on board only in sound packing. However, we may accept them on condition that you agree to the clause 'Shipped in damaged condition' endorsed on the bill of lading.",
+            vi: "Hàng đóng gói chỉ được nhận lên tàu khi bao bì còn nguyên vẹn. Tuy nhiên, chúng tôi có thể nhận với điều kiện ông đồng ý ghi chú 'Xếp lên tàu trong tình trạng hư hỏng' lên vận đơn."
+          },
+          {
+            speaker: "Shipper's rep",
+            text: "We definitely prefer a clean bill of lading, so I will bring extra coopers to hoop the leaky barrels and nail new battens onto the crates within two hours.",
+            en: "We definitely prefer a clean bill of lading, so I will bring extra coopers to hoop the leaky barrels and nail new battens onto the crates within two hours.",
+            vi: "Chúng tôi chắc chắn muốn vận đơn sạch, nên tôi sẽ gọi thêm thợ đóng thùng để đóng đai lại các thùng rò và đóng thanh nẹp mới vào các sọt gỗ trong vòng hai giờ."
+          },
+          {
+            speaker: "Second mate",
+            text: "That is the safest solution for both parties. Please call me back to the quay to examine the reconditioned lots before any sling goes into the hold.",
+            en: "That is the safest solution for both parties. Please call me back to the quay to examine the reconditioned lots before any sling goes into the hold.",
+            vi: "Đó là giải pháp an toàn nhất cho cả hai bên. Xin gọi tôi ra cầu cảng kiểm tra lại các lô đã sửa chữa trước khi cẩu xuống hầm."
+          },
+          {
+            speaker: "Shipper's rep",
+            text: "Certainly, Second Mate. We will keep the reconditioned cases stacked separately near Shed No. 4 for your final inspection.",
+            en: "Certainly, Second Mate. We will keep the reconditioned cases stacked separately near Shed No. 4 for your final inspection.",
+            vi: "Chắc chắn rồi, thưa Phó 2. Chúng tôi sẽ xếp riêng các kiện đã sửa gần Kho số 4 để ông kiểm tra lần cuối."
+          }
         ]
       },
       {
         title: "Dialogue 4: Stowing Casks, Rails, Crates & Rice + Learn by Heart",
         lines: [
-          { speaker: "Foreman", text: "How shall we stow these cement casks and small barrels?" },
-          { speaker: "Second mate", text: "Put the cement casks on sides in bilge and cantline fashion in two tiers. Place the small barrels on their ends." },
-          { speaker: "Foreman", text: "What about the rails and those big crates?" },
-          { speaker: "Second mate", text: "Lay heavy wood dunnage athwartships, stow rails alongside in interlocked tiers, use chain lashings and old ropes between tiers. For the big crates, use wire lashings fore and aft, chock with timbers at the sides, and tom them up from the deck head beams." },
-          { speaker: "Foreman", text: "These cases contain fragile goods. They mustn't be turned over, may they?" },
-          { speaker: "Second mate", text: "By no means! Only the top uppermost. And separate the two parcels of rice bags with a separation cloth." }
+          {
+            speaker: "Foreman",
+            text: "How shall we stow these cement casks and small barrels?",
+            en: "How shall we stow these cement casks and small barrels?",
+            vi: "Chúng tôi phải chất xếp các thùng xi măng và thùng phuy nhỏ này như thế nào?"
+          },
+          {
+            speaker: "Second mate",
+            text: "Put the cement casks on sides in bilge and cantline fashion in two tiers. Place the small barrels on their ends.",
+            en: "Put the cement casks on sides in bilge and cantline fashion in two tiers. Place the small barrels on their ends.",
+            vi: "Anh đặt các thùng xi măng nằm ngang theo kiểu so le (bilge and cantline) thành hai tầng. Còn các thùng phuy nhỏ thì đặt đứng lên."
+          },
+          {
+            speaker: "Foreman",
+            text: "What about the rails and those big crates?",
+            en: "What about the rails and those big crates?",
+            vi: "Còn các thanh ray sắt và mấy sọt gỗ lớn kia thì sao?"
+          },
+          {
+            speaker: "Second mate",
+            text: "Lay heavy wood dunnage athwartships, stow rails alongside in interlocked tiers, use chain lashings and old ropes between tiers. For the big crates, use wire lashings fore and aft, chock with timbers at the sides, and tom them up from the deck head beams.",
+            en: "Lay heavy wood dunnage athwartships, stow rails alongside in interlocked tiers, use chain lashings and old ropes between tiers. For the big crates, use wire lashings fore and aft, chock with timbers at the sides, and tom them up from the deck head beams.",
+            vi: "Lót gỗ chèn nặng ngang tàu, xếp các thanh ray dọc nhau thành từng tầng cài khớp, dùng dây xích chằng buộc và dây thừng cũ đệm giữa các tầng. Với các sọt lớn, chằng cáp thép theo chiều dọc tàu, chèn gỗ hai bên và chống ván từ xà boong trên xuống."
+          },
+          {
+            speaker: "Foreman",
+            text: "These cases contain fragile goods. They mustn't be turned over, may they?",
+            en: "These cases contain fragile goods. They mustn't be turned over, may they?",
+            vi: "Mấy kiện này chứa hàng dễ vỡ. Không được phép lật ngược chúng lại phải không?"
+          },
+          {
+            speaker: "Second mate",
+            text: "By no means! Only the top uppermost. And separate the two parcels of rice bags with a separation cloth.",
+            en: "By no means! Only the top uppermost. And separate the two parcels of rice bags with a separation cloth.",
+            vi: "Tuyệt đối không được! Luôn để mặt trên hướng lên trên. Và ngăn cách hai lô bao gạo bằng vải ngăn cách."
+          },
+          {
+            speaker: "Foreman",
+            text: "Should we also place heavy planks against the forward bulkhead before stowing the iron rails?",
+            en: "Should we also place heavy planks against the forward bulkhead before stowing the iron rails?",
+            vi: "Chúng tôi có nên đặt các tấm ván dày sát vách ngăn phía mũi trước khi xếp ray sắt không?"
+          },
+          {
+            speaker: "Second mate",
+            text: "Yes, definitely. Heavy planks protect the bulkhead plating from damage if the rails press forward in heavy seas.",
+            en: "Yes, definitely. Heavy planks protect the bulkhead plating from damage if the rails press forward in heavy seas.",
+            vi: "Có, nhất định phải làm. Ván dày sẽ bảo vệ tôn vách ngăn không bị hư hại nếu ray sắt dồn về phía trước khi gặp sóng lớn."
+          },
+          {
+            speaker: "Foreman",
+            text: "And for the rice bags, my men will not use hand hooks so we do not tear the sacks.",
+            en: "And for the rice bags, my men will not use hand hooks so we do not tear the sacks.",
+            vi: "Còn với các bao gạo, công nhân của tôi sẽ không dùng móc sắt để tránh làm rách bao."
+          },
+          {
+            speaker: "Second mate",
+            text: "Excellent. Make sure the rice is stowed clear of the cement casks and well ventilated along the ship's side battens.",
+            en: "Excellent. Make sure the rice is stowed clear of the cement casks and well ventilated along the ship's side battens.",
+            vi: "Tuyệt vời. Đảm bảo xếp gạo cách xa các thùng xi măng và thông thoáng dọc theo các thanh gỗ lát thành mạn tàu."
+          },
+          {
+            speaker: "Foreman",
+            text: "Understood, Sir. The awkward machinery crate is coming down next — stand clear everyone! Under below!",
+            en: "Understood, Sir. The awkward machinery crate is coming down next — stand clear everyone! Under below!",
+            vi: "Rõ rồi, thưa Sĩ quan. Kiện máy móc cồng kềnh đang hạ xuống tiếp theo — mọi người tránh ra! Chú ý phía dưới!"
+          },
+          {
+            speaker: "Second mate",
+            text: "Lower it gently onto the dunnage, then tighten every turnbuckle on the wire lashings so nothing can shift at sea. Call me when Hold No. 2 is fully secured.",
+            en: "Lower it gently onto the dunnage, then tighten every turnbuckle on the wire lashings so nothing can shift at sea. Call me when Hold No. 2 is fully secured.",
+            vi: "Hạ nhẹ xuống lớp gỗ chèn, sau đó siết chặt mọi tăng đơ của cáp chằng để hàng không thể xê dịch ngoài biển. Gọi tôi khi Hầm số 2 đã chằng buộc xong hoàn toàn."
+          }
         ]
       }
     ],
@@ -384,41 +647,350 @@ window.LESSONS_5_8 = [
       {
         title: "Dialogue 1: Sugar Tally Discrepancy (912 vs 920 bags)",
         lines: [
-          { speaker: "Chief stevedore", text: "We have finished with that lot of sugar. What is your tally?" },
-          { speaker: "Second mate", text: "According to my entries, we have on board 912 bags in Hold No. 3." },
-          { speaker: "Chief stevedore", text: "Then our tallies do not agree. We had 920 bags in that lot." },
-          { speaker: "Second mate", text: "In the eighteenth draft, four bags were badly soiled, one torn, two wet — all seven rejected — plus one bag burst and was returned ashore. Also, there were seven second-hand bags in the fifteenth draft which I must remark in my mate's receipt." },
-          { speaker: "Chief stevedore", text: "You were right — those eight bags are under the shed to be substituted by new ones. As soon as they are delivered, please make out the mate's receipt for 920 bags." }
+          {
+            speaker: "Chief stevedore",
+            text: "We have finished with that lot of sugar. What is your tally?",
+            en: "We have finished with that lot of sugar. What is your tally?",
+            vi: "Chúng tôi đã xếp xong lô đường đó rồi. Số liệu kiểm đếm của ông là bao nhiêu?"
+          },
+          {
+            speaker: "Second mate",
+            text: "According to my entries, we have on board 912 bags in Hold No. 3.",
+            en: "According to my entries, we have on board 912 bags in Hold No. 3.",
+            vi: "Theo sổ kiểm đếm của tôi, trên tàu có 912 bao trong Hầm số 3."
+          },
+          {
+            speaker: "Chief stevedore",
+            text: "Then our tallies do not agree. We had 920 bags in that lot.",
+            en: "Then our tallies do not agree. We had 920 bags in that lot.",
+            vi: "Vậy là số liệu kiểm đếm của chúng ta không trùng khớp. Chúng tôi có 920 bao trong lô đó."
+          },
+          {
+            speaker: "Second mate",
+            text: "In the eighteenth draft, four bags were badly soiled, one torn, two wet — all seven rejected — plus one bag burst and was returned ashore. Also, there were seven second-hand bags in the fifteenth draft which I must remark in my mate's receipt.",
+            en: "In the eighteenth draft, four bags were badly soiled, one torn, two wet — all seven rejected — plus one bag burst and was returned ashore. Also, there were seven second-hand bags in the fifteenth draft which I must remark in my mate's receipt.",
+            vi: "Ở mã hàng thứ 18, có bốn bao bị bẩn nặng, một bao rách, hai bao ướt — cả bảy bao đều bị từ chối — cộng thêm một bao bị bung đã trả lại lên bờ. Ngoài ra, có bảy bao cũ ở mã thứ 15 mà tôi phải ghi chú vào biên lai thuyền phó."
+          },
+          {
+            speaker: "Chief stevedore",
+            text: "You were right — those eight bags are under the shed to be substituted by new ones. As soon as they are delivered, please make out the mate's receipt for 920 bags.",
+            en: "You were right — those eight bags are under the shed to be substituted by new ones. As soon as they are delivered, please make out the mate's receipt for 920 bags.",
+            vi: "Ông nói đúng — tám bao đó đang ở trong kho để thay thế bằng bao mới. Ngay khi chúng được giao lên, xin ông lập biên lai thuyền phó cho đủ 920 bao."
+          },
+          {
+            speaker: "Second mate",
+            text: "I will verify the eight replacement bags on the quay before we sling them aboard. They must be dry, clean, and in sound packing.",
+            en: "I will verify the eight replacement bags on the quay before we sling them aboard. They must be dry, clean, and in sound packing.",
+            vi: "Tôi sẽ kiểm tra tám bao thay thế ngay trên cầu cảng trước khi cẩu lên tàu. Chúng phải khô ráo, sạch sẽ và bao bì nguyên vẹn."
+          },
+          {
+            speaker: "Chief stevedore",
+            text: "The shipper's clerk has already brought eight fresh bags from the warehouse. Can we substitute new bags for the seven second-hand ones too?",
+            en: "The shipper's clerk has already brought eight fresh bags from the warehouse. Can we substitute new bags for the seven second-hand ones too?",
+            vi: "Nhân viên của người gửi hàng đã mang tám bao mới từ kho ra rồi. Chúng tôi có thể thay luôn bảy bao cũ bằng bao mới không?"
+          },
+          {
+            speaker: "Second mate",
+            text: "Those seven second-hand bags are already stowed at the bottom of the tier, so digging them out would delay the gang. I will simply insert the remark '7 second-hand bags' on the mate's receipt.",
+            en: "Those seven second-hand bags are already stowed at the bottom of the tier, so digging them out would delay the gang. I will simply insert the remark '7 second-hand bags' on the mate's receipt.",
+            vi: "Bảy bao cũ đó đã xếp dưới đáy tầng rồi, đào lên sẽ làm chậm ca bốc xếp. Tôi chỉ cần ghi chú '7 bao đã qua sử dụng' lên biên lai thuyền phó."
+          },
+          {
+            speaker: "Chief stevedore",
+            text: "Fair enough. Let's compare our final figures draft by draft so there is no discrepancy when the agent compiles the cargo manifest.",
+            en: "Fair enough. Let's compare our final figures draft by draft so there is no discrepancy when the agent compiles the cargo manifest.",
+            vi: "Hợp lý thôi. Hãy đối chiếu lại số liệu cuối cùng theo từng mã hàng để không có sai lệch khi đại lý lập lược khai hàng hóa."
+          },
+          {
+            speaker: "Second mate",
+            text: "Agreed. Forty-five drafts of twenty bags plus one final draft of twelve, plus the eight replacement bags equals exactly 920 bags. Please initial my tally sheet here.",
+            en: "Agreed. Forty-five drafts of twenty bags plus one final draft of twelve, plus the eight replacement bags equals exactly 920 bags. Please initial my tally sheet here.",
+            vi: "Đồng ý. 45 mã mỗi mã 20 bao cộng một mã 12 bao, thêm 8 bao thay thế nữa là đúng 920 bao. Xin ông ký tắt vào phiếu kiểm đếm của tôi ở đây."
+          },
+          {
+            speaker: "Chief stevedore",
+            text: "Signed and initialled. Which shipping order should the gang start loading into Hold No. 3 next?",
+            en: "Signed and initialled. Which shipping order should the gang start loading into Hold No. 3 next?",
+            vi: "Đã ký tắt xong. Tiếp theo tổ bốc xếp sẽ xếp hàng theo lệnh xếp hàng (Shipping Order) nào vào Hầm số 3?"
+          },
+          {
+            speaker: "Second mate",
+            text: "Take Shipping Order No. 14 for the boxed tea, and keep it well clear of any strong-smelling cargo so the lots do not affect each other by proximity.",
+            en: "Take Shipping Order No. 14 for the boxed tea, and keep it well clear of any strong-smelling cargo so the lots do not affect each other by proximity.",
+            vi: "Làm Lệnh xếp hàng số 14 cho lô trà đóng hộp, và nhớ xếp cách xa các loại hàng có mùi mạnh để không ảnh hưởng lẫn nhau do gần kề."
+          }
         ]
       },
       {
         title: "Dialogue 3: Refusing a Letter of Guarantee for Short-Shipped Rubber",
         lines: [
-          { speaker: "Second mate", text: "Ten casks are short under shipping order No. 30, and we rejected the crates under SO No. 27 because they aren't strong enough — they need bolts." },
-          { speaker: "Agent", text: "What about the consignment of rubber under shipping order No. 7?" },
-          { speaker: "Second mate", text: "We took on board only 658 bales, so seven bales were short-shipped. Our tallies agree with the shore tallymen's." },
-          { speaker: "Agent", text: "Please provide the mate's receipt for the amount stated, and we'll issue a letter of guarantee for the missing quantity." },
-          { speaker: "Second mate", text: "I am sorry, Mr. Patterson. We have stringent orders not to receive any letters of guarantee." },
-          { speaker: "Agent", text: "All right, please make out your receipt for the amount received on board, and I'll settle the discrepancy with the shippers myself." }
+          {
+            speaker: "Second mate",
+            text: "Ten casks are short under shipping order No. 30, and we rejected the crates under SO No. 27 because they aren't strong enough — they need bolts.",
+            en: "Ten casks are short under shipping order No. 30, and we rejected the crates under SO No. 27 because they aren't strong enough — they need bolts.",
+            vi: "Thiếu mười thùng gỗ theo lệnh xếp hàng số 30, và chúng tôi đã từ chối các sọt gỗ theo SO số 27 vì chúng không đủ chắc — cần phải bắt thêm bu lông."
+          },
+          {
+            speaker: "Agent",
+            text: "What about the consignment of rubber under shipping order No. 7?",
+            en: "What about the consignment of rubber under shipping order No. 7?",
+            vi: "Thế còn lô hàng cao su theo lệnh xếp hàng số 7 thì sao?"
+          },
+          {
+            speaker: "Second mate",
+            text: "We took on board only 658 bales, so seven bales were short-shipped. Our tallies agree with the shore tallymen's.",
+            en: "We took on board only 658 bales, so seven bales were short-shipped. Our tallies agree with the shore tallymen's.",
+            vi: "Chúng tôi chỉ nhận lên tàu 658 kiện, nên bị xếp thiếu 7 kiện. Số liệu kiểm đếm của chúng tôi trùng khớp với kiểm đếm trên bờ."
+          },
+          {
+            speaker: "Agent",
+            text: "Please provide the mate's receipt for the amount stated, and we'll issue a letter of guarantee for the missing quantity.",
+            en: "Please provide the mate's receipt for the amount stated, and we'll issue a letter of guarantee for the missing quantity.",
+            vi: "Xin ông cấp biên lai thuyền phó theo đúng số lượng ghi trên lệnh, và chúng tôi sẽ cấp thư bảo lãnh cho số lượng bị thiếu."
+          },
+          {
+            speaker: "Second mate",
+            text: "I am sorry, Mr. Patterson. We have stringent orders not to receive any letters of guarantee.",
+            en: "I am sorry, Mr. Patterson. We have stringent orders not to receive any letters of guarantee.",
+            vi: "Tôi rất tiếc, ông Patterson. Chúng tôi có quy định nghiêm ngặt không được nhận bất kỳ thư bảo lãnh nào."
+          },
+          {
+            speaker: "Agent",
+            text: "All right, please make out your receipt for the amount received on board, and I'll settle the discrepancy with the shippers myself.",
+            en: "All right, please make out your receipt for the amount received on board, and I'll settle the discrepancy with the shippers myself.",
+            vi: "Được rồi, xin ông lập biên lai theo đúng số lượng thực nhận trên tàu, tôi sẽ tự giải quyết phần chênh lệch với người gửi hàng."
+          },
+          {
+            speaker: "Second mate",
+            text: "Thank you for understanding. The Master must never accept a letter of indemnity or issue a false clean bill of lading, because that leaves an opening for fraud.",
+            en: "Thank you for understanding. The Master must never accept a letter of indemnity or issue a false clean bill of lading, because that leaves an opening for fraud.",
+            vi: "Cảm ơn ông đã thông cảm. Thuyền trưởng tuyệt đối không được nhận thư cam đoan bồi thường (LOI) hay cấp vận đơn sạch sai sự thật, vì điều đó tạo kẽ hở cho gian lận."
+          },
+          {
+            speaker: "Agent",
+            text: "I quite agree. The shipper also asked whether the Master could ante-date the bill of lading by two days to meet their bank letter of credit.",
+            en: "I quite agree. The shipper also asked whether the Master could ante-date the bill of lading by two days to meet their bank letter of credit.",
+            vi: "Tôi hoàn toàn đồng ý. Người gửi hàng cũng hỏi liệu Thuyền trưởng có thể đề ngày sớm hơn hai ngày trên vận đơn để kịp thư tín dụng ngân hàng không."
+          },
+          {
+            speaker: "Second mate",
+            text: "On no account can we sign an ante-dated or post-dated bill of lading. Contracts between shippers and receivers depend on the exact date of shipment.",
+            en: "On no account can we sign an ante-dated or post-dated bill of lading. Contracts between shippers and receivers depend on the exact date of shipment.",
+            vi: "Trong mọi trường hợp chúng tôi không thể ký vận đơn đề ngày trước hay đề ngày sau. Hợp đồng giữa người gửi và người nhận phụ thuộc vào đúng ngày xếp hàng."
+          },
+          {
+            speaker: "Agent",
+            text: "Understood. I will inform the shipper firmly that the bill of lading must bear today's actual loading date and reflect 658 bales.",
+            en: "Understood. I will inform the shipper firmly that the bill of lading must bear today's actual loading date and reflect 658 bales.",
+            vi: "Đã rõ. Tôi sẽ thông báo dứt khoát với người gửi hàng rằng vận đơn phải ghi đúng ngày xếp hàng hôm nay và phản ánh đủ 658 kiện."
+          },
+          {
+            speaker: "Second mate",
+            text: "Good. What about the rejected crates under SO No. 27? Will the shipper reinforce them with bolts in time?",
+            en: "Good. What about the rejected crates under SO No. 27? Will the shipper reinforce them with bolts in time?",
+            vi: "Tốt. Còn các sọt gỗ bị từ chối theo SO số 27 thì sao? Người gửi hàng có gia cố bu lông kịp thời không?"
+          },
+          {
+            speaker: "Agent",
+            text: "Yes, carpenters are fitting heavy bolts right now in the shed. Once you verify they are sound, we will load them as the final lot.",
+            en: "Yes, carpenters are fitting heavy bolts right now in the shed. Once you verify they are sound, we will load them as the final lot.",
+            vi: "Có, thợ mộc đang bắt bu lông lớn ngay trong kho. Khi ông xác nhận chúng đã chắc chắn, chúng tôi sẽ xếp như lô cuối cùng."
+          }
         ]
       },
       {
-        title: "Dialogue 4 & 5: Verifying & Signing Bills of Lading",
+        title: "Dialogue 4: Qualifying Mate's Receipt & Checking B/L Remarks",
         lines: [
-          { speaker: "Second mate", text: "The packing of many bales has been tampered with. I'll insert 'Packing damaged on bales' in the mate's receipt. Regarding B/L No. 31, did you miss my remark '3 pieces of iron bars in dispute'?" },
-          { speaker: "Agent", text: "No, I put down that remark in the margin. Let's go to the master to have these Bs/L signed." },
-          { speaker: "Captain", text: "How many copies of the B/L am I signing, Mr. Agent?" },
-          { speaker: "Agent", text: "For B/L No. 3782, four copies; for the rest, three copies will do." },
-          { speaker: "Captain", text: "Please give us five copies of the cargo manifest and four copies of the stowage plan — Gibraltar Customs asked for two copies last time." }
+          {
+            speaker: "Second mate",
+            text: "The packing of many bales has been tampered with. I'll insert 'Packing damaged on bales' in the mate's receipt. Regarding B/L No. 31, did you miss my remark '3 pieces of iron bars in dispute'?",
+            en: "The packing of many bales has been tampered with. I'll insert 'Packing damaged on bales' in the mate's receipt. Regarding B/L No. 31, did you miss my remark '3 pieces of iron bars in dispute'?",
+            vi: "Bao bì của nhiều kiện hàng đã bị cạy mở. Tôi sẽ ghi chú 'Bao bì các kiện bị hư hỏng' vào biên lai thuyền phó. Còn về Vận đơn số 31, ông có bỏ sót ghi chú '3 thanh sắt đang tranh chấp' của tôi không?"
+          },
+          {
+            speaker: "Agent",
+            text: "No, I put down that remark in the margin. Let's go to the master to have these Bs/L signed.",
+            en: "No, I put down that remark in the margin. Let's go to the master to have these Bs/L signed.",
+            vi: "Không, tôi đã ghi chú điều đó ở bên lề rồi. Chúng ta lên gặp thuyền trưởng để ký các vận đơn này nhé."
+          },
+          {
+            speaker: "Second mate",
+            text: "One moment before we go up — let me check B/L No. 34 against my mate's receipt copy to verify every figure and shipping mark.",
+            en: "One moment before we go up — let me check B/L No. 34 against my mate's receipt copy to verify every figure and shipping mark.",
+            vi: "Chờ một lát trước khi lên — để tôi đối chiếu Vận đơn số 34 với bản sao biên lai thuyền phó để xác minh từng con số và ký mã hiệu."
+          },
+          {
+            speaker: "Agent",
+            text: "Certainly. All remarks pertaining to shortage, wet bags, or broken cases have been transferred verbatim onto the bills of lading.",
+            en: "Certainly. All remarks pertaining to shortage, wet bags, or broken cases have been transferred verbatim onto the bills of lading.",
+            vi: "Tất nhiên rồi. Mọi ghi chú liên quan đến thiếu hụt, bao ướt hay kiện vỡ đều đã được chuyển nguyên văn sang vận đơn."
+          },
+          {
+            speaker: "Second mate",
+            text: "Good. I also want to double-check our stowage plan for the intermediate discharge ports. Is the Hamburg consignment readily accessible?",
+            en: "Good. I also want to double-check our stowage plan for the intermediate discharge ports. Is the Hamburg consignment readily accessible?",
+            vi: "Tốt. Tôi cũng muốn kiểm tra lại sơ đồ xếp hàng cho các cảng dỡ trung gian. Lô hàng đi Hamburg có dễ tiếp cận để dỡ không?"
+          },
+          {
+            speaker: "Agent",
+            text: "Yes, we took the port rotation into account. The Hamburg lot is stowed in the upper tween deck of Hold No. 2, so it will not be over-stowed by the Antwerp cargo.",
+            en: "Yes, we took the port rotation into account. The Hamburg lot is stowed in the upper tween deck of Hold No. 2, so it will not be over-stowed by the Antwerp cargo.",
+            vi: "Có, chúng tôi đã tính đến thứ tự cảng ghé. Lô đi Hamburg được xếp ở boong giữa trên của Hầm số 2, nên sẽ không bị hàng đi Antwerp xếp đè lên."
+          },
+          {
+            speaker: "Second mate",
+            text: "Excellent. What about the ship's stability and trim after loading the heavy steel coils in Hold No. 4?",
+            en: "Excellent. What about the ship's stability and trim after loading the heavy steel coils in Hold No. 4?",
+            vi: "Tuyệt vời. Còn tính ổn định và hiệu số mớn nước của tàu sau khi xếp các cuộn thép nặng ở Hầm số 4 thì sao?"
+          },
+          {
+            speaker: "Agent",
+            text: "The chief stevedore distributed the coils evenly port and starboard according to the approved cargo plan, so the vessel retains full stability and seaworthiness.",
+            en: "The chief stevedore distributed the coils evenly port and starboard according to the approved cargo plan, so the vessel retains full stability and seaworthiness.",
+            vi: "Điều động viên trưởng đã phân bổ các cuộn thép đều hai bên mạn trái và phải theo đúng sơ đồ đã duyệt, nên tàu giữ nguyên độ ổn định và khả năng đi biển."
+          },
+          {
+            speaker: "Second mate",
+            text: "Please make sure I retain one signed copy of each bill of lading for the ship's cargo office reference.",
+            en: "Please make sure I retain one signed copy of each bill of lading for the ship's cargo office reference.",
+            vi: "Xin đảm bảo tôi được giữ lại một bản sao có chữ ký của mỗi vận đơn để phòng hàng hóa trên tàu lưu đối chiếu."
+          },
+          {
+            speaker: "Agent",
+            text: "Your reference set is already clipped together in this folder. Shall we step into the Master's cabin now?",
+            en: "Your reference set is already clipped together in this folder. Shall we step into the Master's cabin now?",
+            vi: "Bộ hồ sơ lưu của ông đã kẹp sẵn trong bìa này rồi. Giờ chúng ta vào phòng Thuyền trưởng nhé?"
+          }
+        ]
+      },
+      {
+        title: "Dialogue 5: Master Signing Bills of Lading, Manifest & Stowage Plan",
+        lines: [
+          {
+            speaker: "Captain",
+            text: "How many copies of the B/L am I signing, Mr. Agent?",
+            en: "How many copies of the B/L am I signing, Mr. Agent?",
+            vi: "Tôi cần ký bao nhiêu bản Vận đơn vậy, ông Đại lý?"
+          },
+          {
+            speaker: "Agent",
+            text: "For B/L No. 3782, four copies; for the rest, three copies will do.",
+            en: "For B/L No. 3782, four copies; for the rest, three copies will do.",
+            vi: "Với Vận đơn số 3782 thì bốn bản; các vận đơn còn lại thì ba bản là đủ."
+          },
+          {
+            speaker: "Captain",
+            text: "Please give us five copies of the cargo manifest and four copies of the stowage plan — Gibraltar Customs asked for two copies last time.",
+            en: "Please give us five copies of the cargo manifest and four copies of the stowage plan — Gibraltar Customs asked for two copies last time.",
+            vi: "Xin cấp cho chúng tôi năm bản lược khai hàng hóa và bốn bản sơ đồ xếp hàng — lần trước Hải quan Gibraltar đã yêu cầu tới hai bản."
+          },
+          {
+            speaker: "Agent",
+            text: "Certainly, Captain. Five copies of the manifest and four stowage plans are ready. We will also send a copy of both ahead to the port of discharge.",
+            en: "Certainly, Captain. Five copies of the manifest and four stowage plans are ready. We will also send a copy of both ahead to the port of discharge.",
+            vi: "Chắc chắn rồi, thưa Thuyền trưởng. Năm bản lược khai và bốn sơ đồ xếp hàng đã sẵn sàng. Chúng tôi cũng sẽ gửi trước một bản của cả hai loại tới cảng dỡ."
+          },
+          {
+            speaker: "Captain",
+            text: "Good — sending them ahead allows the discharge port to make preliminary arrangements for discharging gear and stevedore gangs.",
+            en: "Good — sending them ahead allows the discharge port to make preliminary arrangements for discharging gear and stevedore gangs.",
+            vi: "Tốt — gửi trước như vậy giúp cảng dỡ thu xếp sơ bộ về thiết bị làm hàng và số lượng tổ công nhân bốc xếp."
+          },
+          {
+            speaker: "Agent",
+            text: "Exactly, Sir. Have you verified with the Second Mate that all mate's receipt remarks match the clauses inserted on these bills of lading?",
+            en: "Exactly, Sir. Have you verified with the Second Mate that all mate's receipt remarks match the clauses inserted on these bills of lading?",
+            vi: "Chính xác, thưa Thuyền trưởng. Ngài đã xác minh với Phó 2 rằng mọi ghi chú trên biên lai thuyền phó đều khớp với các điều khoản ghi trên vận đơn chưa?"
+          },
+          {
+            speaker: "Captain",
+            text: "Yes, we checked every single entry together. I insist on qualifying the bills of lading so they contain statements that are true in substance and fact.",
+            en: "Yes, we checked every single entry together. I insist on qualifying the bills of lading so they contain statements that are true in substance and fact.",
+            vi: "Rồi, chúng tôi đã kiểm tra từng mục cùng nhau. Tôi kiên quyết ghi chú trung thực trên vận đơn để mọi nội dung đều đúng bản chất và sự thật."
+          },
+          {
+            speaker: "Agent",
+            text: "Here is the ship's stamp and the final B/L No. 3785. All dates correspond to today's actual completion of loading.",
+            en: "Here is the ship's stamp and the final B/L No. 3785. All dates correspond to today's actual completion of loading.",
+            vi: "Đây là dấu tàu và Vận đơn cuối cùng số 3785. Mọi ngày tháng đều khớp đúng với ngày hoàn tất xếp hàng hôm nay."
+          },
+          {
+            speaker: "Captain",
+            text: "Thank you. Will you also confirm that our Notice of Readiness was served and accepted without any dispute?",
+            en: "Thank you. Will you also confirm that our Notice of Readiness was served and accepted without any dispute?",
+            vi: "Cảm ơn ông. Ông cũng xác nhận giúp rằng Thông báo sẵn sàng (NOR) của chúng tôi đã được trao và chấp nhận không tranh chấp chứ?"
+          },
+          {
+            speaker: "Agent",
+            text: "Yes, Captain, the notice is served and countersigned by the charterers' representative. All cargo documents are now in full order for departure.",
+            en: "Yes, Captain, the notice is served and countersigned by the charterers' representative. All cargo documents are now in full order for departure.",
+            vi: "Vâng, thưa Thuyền trưởng, thông báo đã được trao và có chữ ký xác nhận của đại diện người thuê tàu. Mọi chứng từ hàng hóa giờ đã hoàn tất đầy đủ để tàu rời cảng."
+          }
         ]
       },
       {
         title: "Dialogue 6 & 7: Tanker Inspection, Declarations & Whistle Signals",
         lines: [
-          { speaker: "Cargo superintendent", text: "I've examined all the tanks; they are dry and clean. Here is the signed certificate of inspection, plus declarations for clean water ballast, fire and safety compliance, open valves, and closed seacocks." },
-          { speaker: "Captain", text: "I've signed everything. How can we arrange for the signals?" },
-          { speaker: "Cargo superintendent", text: "Six short blasts when ready to load, one long blast to slow down, two short blasts for full speed, and three long blasts mean 'stop'." },
-          { speaker: "Captain", text: "That's settled. We'll also station a deckhand to relay brief commands in English: 'start', 'slow speed', 'full speed', 'stand by to slow down', and 'stop'." }
+          {
+            speaker: "Cargo superintendent",
+            text: "I've examined all the tanks; they are dry and clean. Here is the signed certificate of inspection, plus declarations for clean water ballast, fire and safety compliance, open valves, and closed seacocks.",
+            en: "I've examined all the tanks; they are dry and clean. Here is the signed certificate of inspection, plus declarations for clean water ballast, fire and safety compliance, open valves, and closed seacocks.",
+            vi: "Tôi đã kiểm tra toàn bộ các két; chúng đều khô ráo và sạch sẽ. Đây là giấy chứng nhận kiểm tra đã ký, cùng các bản cam kết nước dằn sạch, tuân thủ phòng cháy an toàn, van đã mở và van thông biển đã đóng."
+          },
+          {
+            speaker: "Captain",
+            text: "I've signed everything. How can we arrange for the signals?",
+            en: "I've signed everything. How can we arrange for the signals?",
+            vi: "Tôi đã ký xong hết rồi. Chúng ta thống nhất tín hiệu làm hàng như thế nào?"
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Six short blasts when ready to load, one long blast to slow down, two short blasts for full speed, and three long blasts mean 'stop'.",
+            en: "Six short blasts when ready to load, one long blast to slow down, two short blasts for full speed, and three long blasts mean 'stop'.",
+            vi: "Sáu hồi còi ngắn khi sẵn sàng nhận hàng, một hồi dài để giảm tốc độ bơm, hai hồi ngắn để tăng hết tốc độ, và ba hồi còi dài nghĩa là 'dừng'."
+          },
+          {
+            speaker: "Captain",
+            text: "That's settled. We'll also station a deckhand to relay brief commands in English: 'start', 'slow speed', 'full speed', 'stand by to slow down', and 'stop'.",
+            en: "That's settled. We'll also station a deckhand to relay brief commands in English: 'start', 'slow speed', 'full speed', 'stand by to slow down', and 'stop'.",
+            vi: "Thống nhất như vậy. Chúng tôi cũng sẽ bố trí một thủy thủ trực để chuyển tiếp các khẩu lệnh ngắn bằng tiếng Anh: 'bắt đầu', 'tốc độ chậm', 'hết tốc độ', 'chuẩn bị giảm tốc' và 'dừng'."
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Very good. Have your crew checked the manifold connections, drip trays, and plugged all deck scuppers to comply with terminal safety rules?",
+            en: "Very good. Have your crew checked the manifold connections, drip trays, and plugged all deck scuppers to comply with terminal safety rules?",
+            vi: "Rất tốt. Thuyền viên của ông đã kiểm tra các khớp nối ống góp, khay hứng dầu và nút kín toàn bộ lỗ thoát nước mặt boong để tuân thủ quy định an toàn cầu cảng chưa?"
+          },
+          {
+            speaker: "Captain",
+            text: "Yes, every scupper is tightly plugged, fire hoses are laid out under pressure, and all smoking regulations are strictly enforced on board.",
+            en: "Yes, every scupper is tightly plugged, fire hoses are laid out under pressure, and all smoking regulations are strictly enforced on board.",
+            vi: "Rồi, mọi lỗ thoát nước đều đã nút kín, vòi chữa cháy đã rải sẵn có áp lực, và quy định cấm hút thuốc được thực thi nghiêm ngặt trên toàn tàu."
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "We will begin pumping at a slow rate of 200 tons per hour until you confirm there are no leaks at the manifold and cargo is entering the designated tanks.",
+            en: "We will begin pumping at a slow rate of 200 tons per hour until you confirm there are no leaks at the manifold and cargo is entering the designated tanks.",
+            vi: "Chúng tôi sẽ bắt đầu bơm ở tốc độ chậm 200 tấn/giờ cho đến khi ông xác nhận không có rò rỉ tại ống góp và dầu đã vào đúng các két chỉ định."
+          },
+          {
+            speaker: "Captain",
+            text: "Agreed. Once our Second Mate confirms the flow is steady and the lines are tight, we will sound two short blasts for full speed.",
+            en: "Agreed. Once our Second Mate confirms the flow is steady and the lines are tight, we will sound two short blasts for full speed.",
+            vi: "Đồng ý. Khi Phó 2 xác nhận dòng chảy ổn định và đường ống kín, chúng tôi sẽ kéo hai hồi còi ngắn để tăng hết tốc độ."
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Please give us at least fifteen minutes' notice with one long blast before topping off each tank so shore pumps can reduce pressure safely.",
+            en: "Please give us at least fifteen minutes' notice with one long blast before topping off each tank so shore pumps can reduce pressure safely.",
+            vi: "Xin báo trước cho chúng tôi ít nhất 15 phút bằng một hồi còi dài trước khi bơm đầy mức từng két để trạm bơm trên bờ giảm áp an toàn."
+          },
+          {
+            speaker: "Captain",
+            text: "We will do that. Our deckhand is stationed at the manifold with a VHF radio as backup, and we are ready to sound six short blasts now.",
+            en: "We will do that. Our deckhand is stationed at the manifold with a VHF radio as backup, and we are ready to sound six short blasts now.",
+            vi: "Chúng tôi sẽ thực hiện đúng như vậy. Thủy thủ trực đã vào vị trí tại ống góp mang theo bộ đàm VHF dự phòng, và chúng tôi sẵn sàng kéo sáu hồi còi ngắn ngay bây giờ."
+          }
         ]
       }
     ],
@@ -614,41 +1186,405 @@ window.LESSONS_5_8 = [
     ],
     speaking: [
       {
-        title: "Dialogue 1 & 2: Power of Attorney & 5 Missing Bales Found",
+        title: "Dialogue 1: Verifying Endorsed B/L, Freight Payment & Lien Rights",
         lines: [
-          { speaker: "Second mate", text: "We are ready to discharge 2000 bales of cotton and 500 cases of refrigerators under B/L 3782. Who will take delivery?" },
-          { speaker: "Agent", text: "The stevedoring company will receive the cotton, and the local transport company with a legal power of attorney will receive the refrigerators — freight is already paid." },
-          { speaker: "Boss stevedore", text: "According to our tallies there are five bales less — 47 drafts of 15 bales makes 705, but there must be 710 bales." },
-          { speaker: "Second mate", text: "Wait a moment. Yes, you were right. The five bales were stowed separately in the tween deck of another hold. They will be lowered down directly." }
+          {
+            speaker: "Second mate",
+            text: "We are ready to discharge 2000 bales of cotton and 500 cases of refrigerators under B/L 3782. Who will take delivery?",
+            en: "We are ready to discharge 2000 bales of cotton and 500 cases of refrigerators under B/L 3782. Who will take delivery?",
+            vi: "Chúng tôi đã sẵn sàng dỡ 2.000 kiện bông và 500 thùng tủ lạnh theo Vận đơn số 3782. Ai sẽ là người nhận hàng?"
+          },
+          {
+            speaker: "Agent",
+            text: "The stevedoring company will receive the cotton, and the local transport company with a legal power of attorney will receive the refrigerators — freight is already paid.",
+            en: "The stevedoring company will receive the cotton, and the local transport company with a legal power of attorney will receive the refrigerators — freight is already paid.",
+            vi: "Công ty bốc xếp sẽ tiếp nhận lô bông, còn công ty vận tải địa phương có giấy ủy quyền hợp pháp sẽ nhận lô tủ lạnh — tiền cước đã được thanh toán rồi."
+          },
+          {
+            speaker: "Second mate",
+            text: "Has the original bill of lading been presented to the Master? Since a B/L is a negotiable document, we must ascertain that it has been properly endorsed.",
+            en: "Has the original bill of lading been presented to the Master? Since a B/L is a negotiable document, we must ascertain that it has been properly endorsed.",
+            vi: "Vận đơn gốc đã được xuất trình cho Thuyền trưởng chưa? Vì vận đơn là chứng từ có thể chuyển nhượng, chúng tôi phải xác minh rằng nó đã được ký hậu hợp lệ."
+          },
+          {
+            speaker: "Agent",
+            text: "Yes, the bill of lading changed hands twice during the voyage, and I checked that every holder and the final consignee endorsed the back properly.",
+            en: "Yes, the bill of lading changed hands twice during the voyage, and I checked that every holder and the final consignee endorsed the back properly.",
+            vi: "Rồi, vận đơn đã được chuyển nhượng qua hai chủ sở hữu trong chuyến đi, và tôi đã kiểm tra từng người nắm giữ cùng người nhận hàng cuối cùng đều ký hậu đầy đủ ở mặt sau."
+          },
+          {
+            speaker: "Second mate",
+            text: "Could you also place your official visa on the B/L confirming that freight and all other charges due to the ship have been paid?",
+            en: "Could you also place your official visa on the B/L confirming that freight and all other charges due to the ship have been paid?",
+            vi: "Ông cũng vui lòng đóng dấu xác nhận chính thức lên vận đơn rằng tiền cước và mọi chi phí khác của tàu đã được thanh toán nhé?"
+          },
+          {
+            speaker: "Agent",
+            text: "My visa and formal written confirmation are right here. What about the smaller parcel of machinery under B/L No. 3790?",
+            en: "My visa and formal written confirmation are right here. What about the smaller parcel of machinery under B/L No. 3790?",
+            vi: "Dấu xác nhận và văn bản xác nhận chính thức của tôi đây rồi. Thế còn lô máy móc nhỏ hơn theo Vận đơn số 3790 thì sao?"
+          },
+          {
+            speaker: "Second mate",
+            text: "We have not received proof of freight payment for B/L No. 3790 yet. In the event of non-payment of freight, the Master is bound to exercise a lien upon the cargo.",
+            en: "We have not received proof of freight payment for B/L No. 3790 yet. In the event of non-payment of freight, the Master is bound to exercise a lien upon the cargo.",
+            vi: "Chúng tôi chưa nhận được bằng chứng thanh toán cước cho Vận đơn số 3790. Trong trường hợp chưa trả cước, Thuyền trưởng phải thực hiện quyền cầm giữ hàng hóa."
+          },
+          {
+            speaker: "Agent",
+            text: "Understood, and I will render the Master every assistance. We will keep those machinery crates in the wharfinger's bonded shed until the receiver settles the freight.",
+            en: "Understood, and I will render the Master every assistance. We will keep those machinery crates in the wharfinger's bonded shed until the receiver settles the freight.",
+            vi: "Đã rõ, và tôi sẽ hỗ trợ Thuyền trưởng hết mức. Chúng tôi sẽ giữ các sọt máy móc đó tại kho của chủ bến cho đến khi người nhận thanh toán xong cước."
+          },
+          {
+            speaker: "Second mate",
+            text: "Will the refrigerators be taken by direct delivery alongside the ship or discharged into the warehouse first?",
+            en: "Will the refrigerators be taken by direct delivery alongside the ship or discharged into the warehouse first?",
+            vi: "Lô tủ lạnh sẽ được giao thẳng mạn tàu hay dỡ vào kho trước?"
+          },
+          {
+            speaker: "Agent",
+            text: "Direct delivery alongside onto their lorries in separate lots against consignee's receipts; with the final lot, all receipts will be exchanged for the accomplished B/L with a clean receipt.",
+            en: "Direct delivery alongside onto their lorries in separate lots against consignee's receipts; with the final lot, all receipts will be exchanged for the accomplished B/L with a clean receipt.",
+            vi: "Giao thẳng mạn tàu lên xe tải của họ theo từng đợt nhỏ lấy biên nhận; đến đợt cuối cùng, toàn bộ biên nhận sẽ được đổi lấy vận đơn hoàn tất có ký xác nhận nhận đủ hàng."
+          }
+        ]
+      },
+      {
+        title: "Dialogue 2: Tallying Cotton Bales & Locating 5 Missing Bales",
+        lines: [
+          {
+            speaker: "Boss stevedore",
+            text: "According to our tallies there are five bales less — 47 drafts of 15 bales makes 705, but there must be 710 bales.",
+            en: "According to our tallies there are five bales less — 47 drafts of 15 bales makes 705, but there must be 710 bales.",
+            vi: "Theo số liệu kiểm đếm của chúng tôi thì bị thiếu năm kiện — 47 mã mỗi mã 15 kiện là 705 kiện, trong khi phải đủ 710 kiện."
+          },
+          {
+            speaker: "Second mate",
+            text: "Wait a moment. Yes, you were right. The five bales were stowed separately in the tween deck of another hold. They will be lowered down directly.",
+            en: "Wait a moment. Yes, you were right. The five bales were stowed separately in the tween deck of another hold. They will be lowered down directly.",
+            vi: "Chờ một chút. Đúng rồi, ông nói đúng. Năm kiện đó được xếp riêng ở boong giữa của hầm hàng bên cạnh. Chúng sẽ được đưa xuống ngay bây giờ."
+          },
+          {
+            speaker: "Boss stevedore",
+            text: "That is a relief — I was worried we would have to investigate a shortage claim. Which hold are those five bales in?",
+            en: "That is a relief — I was worried we would have to investigate a shortage claim. Which hold are those five bales in?",
+            vi: "Thật nhẹ nhõm — tôi cứ lo phải điều tra khiếu nại thiếu hàng. Năm kiện đó đang ở hầm nào vậy?"
+          },
+          {
+            speaker: "Second mate",
+            text: "In the after end of Hold No. 2 tween deck, right behind the separation cloth. Let's check their markings so they coincide with B/L 3782.",
+            en: "In the after end of Hold No. 2 tween deck, right behind the separation cloth. Let's check their markings so they coincide with B/L 3782.",
+            vi: "Ở phía lái của boong giữa Hầm số 2, ngay sau tấm vải ngăn cách. Hãy kiểm tra ký mã hiệu để chắc chắn chúng trùng khớp với Vận đơn 3782."
+          },
+          {
+            speaker: "Boss stevedore",
+            text: "I have sent two stevedores to open that section. Should we sling the five bales together in one final draft?",
+            en: "I have sent two stevedores to open that section. Should we sling the five bales together in one final draft?",
+            vi: "Tôi đã cử hai công nhân sang mở khu vực đó. Chúng ta cẩu cả năm kiện trong một mã cuối cùng luôn chứ?"
+          },
+          {
+            speaker: "Second mate",
+            text: "Yes, one draft of five bales will complete the 710 bales. Please make sure the shore tallyman and our cadet both verify the final total.",
+            en: "Yes, one draft of five bales will complete the 710 bales. Please make sure the shore tallyman and our cadet both verify the final total.",
+            vi: "Đúng, một mã năm kiện sẽ đủ 710 kiện. Xin đảm bảo nhân viên kiểm đếm trên bờ và thực tập sinh của tàu cùng xác nhận tổng số cuối cùng."
+          },
+          {
+            speaker: "Boss stevedore",
+            text: "The five bales are now landed on the quay, Sir. All 710 bales are accounted for and in good order.",
+            en: "The five bales are now landed on the quay, Sir. All 710 bales are accounted for and in good order.",
+            vi: "Năm kiện đã hạ an toàn lên cầu cảng rồi, thưa Sĩ quan. Toàn bộ 710 kiện đã đủ và nguyên vẹn."
+          },
+          {
+            speaker: "Second mate",
+            text: "Excellent. Now we can resume discharging the 500 cases of refrigerators from Hold No. 1. Please instruct your gang to handle them gently.",
+            en: "Excellent. Now we can resume discharging the 500 cases of refrigerators from Hold No. 1. Please instruct your gang to handle them gently.",
+            vi: "Tuyệt vời. Giờ chúng ta có thể tiếp tục dỡ 500 thùng tủ lạnh từ Hầm số 1. Xin dặn tổ công nhân bốc xếp thật nhẹ tay."
+          },
+          {
+            speaker: "Boss stevedore",
+            text: "We will use broad canvas slings and keep every case upright. Once all 500 cases are delivered, the consignee's representative is ready to sign a clean receipt.",
+            en: "We will use broad canvas slings and keep every case upright. Once all 500 cases are delivered, the consignee's representative is ready to sign a clean receipt.",
+            vi: "Chúng tôi sẽ dùng dây cẩu vải bản rộng và giữ thẳng đứng mọi thùng hàng. Khi giao đủ 500 thùng, đại diện người nhận hàng sẵn sàng ký biên nhận sạch."
+          },
+          {
+            speaker: "Second mate",
+            text: "Very good. Let's make sure nothing is overlooked in the wings before we close the tally for Hold No. 1.",
+            en: "Very good. Let's make sure nothing is overlooked in the wings before we close the tally for Hold No. 1.",
+            vi: "Rất tốt. Đảm bảo không bỏ sót kiện nào ở hai bên mạn hầm trước khi chốt sổ kiểm đếm của Hầm số 1."
+          }
         ]
       },
       {
         title: "Dialogue 4 & 5: Statement of Shortage & Rusty Steel Billets",
         lines: [
-          { speaker: "Agent", text: "B/L No. 8673 for 300 cases of gas tube fittings was two cases short — only 298 landed." },
-          { speaker: "Second mate", text: "There was a remark that two cases were in dispute. Anyhow, we have to draw up a statement of shortage stating two cases are short-landed." },
-          { speaker: "Agent", text: "Also, we cannot give clean receipts for these steel billets because many have become rusty." },
-          { speaker: "Second mate", text: "There is a clause in the B/L: 'Weight, quality & condition unknown. Shippers' responsibility.' This relieves us of any liability. You may draw up a statement of facts, but we flatly refuse to bear any responsibility." }
+          {
+            speaker: "Agent",
+            text: "B/L No. 8673 for 300 cases of gas tube fittings was two cases short — only 298 landed.",
+            en: "B/L No. 8673 for 300 cases of gas tube fittings was two cases short — only 298 landed.",
+            vi: "Vận đơn số 8673 gồm 300 kiện phụ tùng ống dẫn khí bị thiếu hai kiện — chỉ dỡ lên bờ được 298 kiện."
+          },
+          {
+            speaker: "Second mate",
+            text: "There was a remark that two cases were in dispute. Anyhow, we have to draw up a statement of shortage stating two cases are short-landed.",
+            en: "There was a remark that two cases were in dispute. Anyhow, we have to draw up a statement of shortage stating two cases are short-landed.",
+            vi: "Đã có ghi chú rằng hai kiện đang tranh chấp từ cảng xếp. Dù sao thì chúng ta cũng phải lập biên bản thiếu hàng ghi rõ thiếu hai kiện khi dỡ."
+          },
+          {
+            speaker: "Agent",
+            text: "Also, we cannot give clean receipts for these steel billets because many have become rusty.",
+            en: "Also, we cannot give clean receipts for these steel billets because many have become rusty.",
+            vi: "Ngoài ra, chúng tôi không thể cấp biên nhận sạch cho lô phôi thép này vì nhiều thanh đã bị gỉ sét."
+          },
+          {
+            speaker: "Second mate",
+            text: "There is a clause in the B/L: 'Weight, quality & condition unknown. Shippers' responsibility.' This relieves us of any liability. You may draw up a statement of facts, but we flatly refuse to bear any responsibility.",
+            en: "There is a clause in the B/L: 'Weight, quality & condition unknown. Shippers' responsibility.' This relieves us of any liability. You may draw up a statement of facts, but we flatly refuse to bear any responsibility.",
+            vi: "Trên vận đơn có ghi điều khoản: 'Trọng lượng, chất lượng và tình trạng không rõ. Trách nhiệm của người gửi hàng.' Điều khoản này miễn trừ mọi trách nhiệm pháp lý cho tàu. Ông có thể lập biên bản sự kiện, nhưng chúng tôi kiên quyết từ chối chịu bất kỳ trách nhiệm nào."
+          },
+          {
+            speaker: "Agent",
+            text: "I understand your position, Second Mate. The consignee has requested an immediate checking of the cargo and called an independent surveyor to inspect the hold.",
+            en: "I understand your position, Second Mate. The consignee has requested an immediate checking of the cargo and called an independent surveyor to inspect the hold.",
+            vi: "Tôi hiểu lập trường của ông, thưa Phó 2. Người nhận hàng đã yêu cầu kiểm tra hàng ngay lập tức và mời giám định viên độc lập xuống kiểm tra hầm hàng."
+          },
+          {
+            speaker: "Second mate",
+            text: "The surveyor is welcome on board. Our hatch covers were completely watertight throughout the voyage, and the logbook proves no seawater entered Hold No. 3.",
+            en: "The surveyor is welcome on board. Our hatch covers were completely watertight throughout the voyage, and the logbook proves no seawater entered Hold No. 3.",
+            vi: "Chào đón giám định viên lên tàu. Nắp hầm hàng của chúng tôi hoàn toàn kín nước suốt chuyến đi, và nhật ký hàng hải chứng minh không hề có nước biển lọt vào Hầm số 3."
+          },
+          {
+            speaker: "Agent",
+            text: "That is strong proof to protect the interests of the vessel. Should the customs house officer also sign the statement of shortage for the two missing cases?",
+            en: "That is strong proof to protect the interests of the vessel. Should the customs house officer also sign the statement of shortage for the two missing cases?",
+            vi: "Đó là bằng chứng vững chắc để bảo vệ quyền lợi của tàu. Nhân viên hải quan cũng nên ký vào biên bản thiếu hàng cho hai kiện thiếu kia chứ?"
+          },
+          {
+            speaker: "Second mate",
+            text: "Yes, please. Have the Statement of Shortage and the Statement of Facts signed by the Master, yourself, the surveyor, and the customs officer.",
+            en: "Yes, please. Have the Statement of Shortage and the Statement of Facts signed by the Master, yourself, the surveyor, and the customs officer.",
+            vi: "Vâng, xin ông làm vậy. Hãy để Thuyền trưởng, ông, giám định viên và cán bộ hải quan cùng ký vào Biên bản thiếu hàng và Biên bản sự kiện."
+          },
+          {
+            speaker: "Agent",
+            text: "I will stipulate in the Statement of Facts that the steel billets showed only surface atmospheric rust and that the hold bilges were dry.",
+            en: "I will stipulate in the Statement of Facts that the steel billets showed only surface atmospheric rust and that the hold bilges were dry.",
+            vi: "Tôi sẽ ghi rõ trong Biên bản sự kiện rằng các thanh phôi thép chỉ bị gỉ bề mặt do không khí và hố la-canh hầm hàng hoàn toàn khô."
+          },
+          {
+            speaker: "Second mate",
+            text: "Thank you. And please attach a copy of the original Mate's Receipt showing the '2 cases in dispute' remark from the port of loading so the claim is closed promptly.",
+            en: "Thank you. And please attach a copy of the original Mate's Receipt showing the '2 cases in dispute' remark from the port of loading so the claim is closed promptly.",
+            vi: "Cảm ơn ông. Và xin đính kèm bản sao Biên lai thuyền phó gốc có ghi chú '2 kiện đang tranh chấp' từ cảng xếp để khiếu nại được khép lại nhanh chóng."
+          }
         ]
       },
       {
-        title: "Dialogue 6, 7 & 9: Tanker Ullage, Temperature & Thieving",
+        title: "Dialogue 6 & 9: Tanker Readiness, Draft, Thieving & Shortage Check",
         lines: [
-          { speaker: "Cargo superintendent", text: "Did you get my radiogram to heat up the cargo? What's your ship's draft?" },
-          { speaker: "Captain", text: "Yes, mean temperature is 80°F. She draws 8.6 metres Aft and 8.3 metres Fore. Ready to discharge from 17:00 hours." },
-          { speaker: "Second mate", text: "Tank No. 3: thermometer 80°F, ullage 2'2¾\", no water, paste unchanged. Tank No. 4: 79.5°F, ullage 2'7½\", water-bob reading 3⅜\", total outage 42'10½\"." },
-          { speaker: "Captain", text: "Now we may compute the volume and weight using our ullage tables and specific gravity. Did you thieve the tanks?" },
-          { speaker: "Cargo superintendent", text: "Yes, Sir, everything is within the limits allowed — except Tank No. 7 starboard, which has a shortage of about 100 tons." }
+          {
+            speaker: "Cargo superintendent",
+            text: "Did you get my radiogram to heat up the cargo? What's your ship's draft?",
+            en: "Did you get my radiogram to heat up the cargo? What's your ship's draft?",
+            vi: "Ông đã nhận được bức điện của tôi yêu cầu hâm nóng dầu hàng chưa? Mớn nước hiện tại của tàu là bao nhiêu?"
+          },
+          {
+            speaker: "Captain",
+            text: "Yes, mean temperature is 80°F. She draws 8.6 metres Aft and 8.3 metres Fore. Ready to discharge from 17:00 hours.",
+            en: "Yes, mean temperature is 80°F. She draws 8.6 metres Aft and 8.3 metres Fore. Ready to discharge from 17:00 hours.",
+            vi: "Rồi, nhiệt độ trung bình là 80°F. Mớn lái 8,6 mét và mớn mũi 8,3 mét. Tàu sẵn sàng bơm trả hàng từ 17:00 giờ."
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Good. Our inspector and your Second Mate have finished taking gauges of every tank. Have you checked the seals on the tank hatches?",
+            en: "Good. Our inspector and your Second Mate have finished taking gauges of every tank. Have you checked the seals on the tank hatches?",
+            vi: "Tốt. Kiểm tra viên của chúng tôi và Phó 2 của ông đã đo xong toàn bộ các két. Ông đã kiểm tra niêm phong trên các miệng két chưa?"
+          },
+          {
+            speaker: "Captain",
+            text: "Now we may compute the volume and weight using our ullage tables and specific gravity. Did you thieve the tanks?",
+            en: "Now we may compute the volume and weight using our ullage tables and specific gravity. Did you thieve the tanks?",
+            vi: "Giờ chúng ta có thể tính toán thể tích và khối lượng bằng bảng tra khoảng trống két (ullage tables) và tỷ trọng riêng. Ông đã thử nước trong các két chưa?"
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Yes, Sir, everything is within the limits allowed — except Tank No. 7 starboard, which has a shortage of about 100 tons.",
+            en: "Yes, Sir, everything is within the limits allowed — except Tank No. 7 starboard, which has a shortage of about 100 tons.",
+            vi: "Rồi thưa Thuyền trưởng, mọi thứ đều nằm trong giới hạn cho phép — ngoại trừ két số 7 mạn phải bị thiếu hụt khoảng 100 tấn."
+          },
+          {
+            speaker: "Captain",
+            text: "One hundred tons is a major discrepancy! Every seal on Tank No. 7 starboard was intact upon arrival — let's re-check the ullage reading and trim correction right away.",
+            en: "One hundred tons is a major discrepancy! Every seal on Tank No. 7 starboard was intact upon arrival — let's re-check the ullage reading and trim correction right away.",
+            vi: "Một trăm tấn là sự sai lệch rất lớn! Toàn bộ niêm phong trên két số 7 mạn phải đều còn nguyên vẹn khi tàu đến — hãy kiểm tra lại ngay số đo ullage và số hiệu chỉnh độ chúi."
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Agreed. We will also verify the specific gravity on the Certificate of Quality issued at the loading port to make sure our temperature conversion factor matches.",
+            en: "Agreed. We will also verify the specific gravity on the Certificate of Quality issued at the loading port to make sure our temperature conversion factor matches.",
+            vi: "Đồng ý. Chúng tôi cũng sẽ đối chiếu tỷ trọng riêng trên Giấy chứng nhận chất lượng do cảng xếp cấp để chắc chắn hệ số quy đổi nhiệt độ khớp nhau."
+          },
+          {
+            speaker: "Captain",
+            text: "Wait — look at the loading port ullage report: Tank No. 7 starboard was intentionally left slack to keep the ship's trim even, and the difference was loaded into Tank No. 7 port.",
+            en: "Wait — look at the loading port ullage report: Tank No. 7 starboard was intentionally left slack to keep the ship's trim even, and the difference was loaded into Tank No. 7 port.",
+            vi: "Khoan đã — xem báo cáo đo két ở cảng xếp này: két số 7 mạn phải cố ý không bơm đầy để giữ hiệu số mớn cân bằng, và phần chênh lệch đã được bơm sang két số 7 mạn trái."
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Aha! Adding Tank No. 7 port and starboard together, the total volume coincides with the bill of lading figure within 0.1 percent.",
+            en: "Aha! Adding Tank No. 7 port and starboard together, the total volume coincides with the bill of lading figure within 0.1 percent.",
+            vi: "À! Cộng cả két số 7 mạn trái và mạn phải lại, tổng thể tích trùng khớp với con số trên vận đơn trong sai số 0,1 phần trăm."
+          },
+          {
+            speaker: "Captain",
+            text: "That settles the matter cleanly. Please sign the joint ullage sheet so we can open the manifold valves and commence discharging at 17:00 hours sharp.",
+            en: "That settles the matter cleanly. Please sign the joint ullage sheet so we can open the manifold valves and commence discharging at 17:00 hours sharp.",
+            vi: "Thế là giải quyết xong xuôi. Xin ông ký vào biên bản đo két chung để chúng tôi mở van ống góp và bắt đầu bơm trả hàng đúng 17:00 giờ."
+          }
+        ]
+      },
+      {
+        title: "Dialogue 7: Taking Tank Gauges, Ullage & Water-Bob Readings",
+        lines: [
+          {
+            speaker: "Second mate",
+            text: "Tank No. 3: thermometer 80°F, ullage 2'2¾\", no water, paste unchanged. Tank No. 4: 79.5°F, ullage 2'7½\", water-bob reading 3⅜\", total outage 42'10½\".",
+            en: "Tank No. 3: thermometer 80°F, ullage 2'2¾\", no water, paste unchanged. Tank No. 4: 79.5°F, ullage 2'7½\", water-bob reading 3⅜\", total outage 42'10½\".",
+            vi: "Két số 3: nhiệt kế 80°F, khoảng trống két (ullage) 2'2¾\", không có nước, thuốc thử không đổi màu. Két số 4: 79,5°F, ullage 2'7½\", quả dọi báo nước 3⅜\", tổng mức đo outage 42'10½\"."
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Thank you, Second Mate. Let's dip the tape once more in Tank No. 4 to confirm that water-bob reading before we record it.",
+            en: "Thank you, Second Mate. Let's dip the tape once more in Tank No. 4 to confirm that water-bob reading before we record it.",
+            vi: "Cảm ơn Phó 2. Hãy thả thước dây đo thêm một lần nữa ở Két số 4 để xác nhận chỉ số quả dọi nước đó trước khi ghi sổ."
+          },
+          {
+            speaker: "Second mate",
+            text: "Certainly. I have applied fresh water-finding paste to the bob and lowered the tape right to the tank bottom.",
+            en: "Certainly. I have applied fresh water-finding paste to the bob and lowered the tape right to the tank bottom.",
+            vi: "Chắc chắn rồi. Tôi đã bôi thuốc thử nước mới lên quả dọi và thả thước dây chạm sát đáy két."
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Pull it up slowly... Yes, the colour change stops right at 3⅜ inches, which is well within the normal free-water allowance.",
+            en: "Pull it up slowly... Yes, the colour change stops right at 3⅜ inches, which is well within the normal free-water allowance.",
+            vi: "Kéo lên từ từ nào... Đúng rồi, vạch đổi màu dừng đúng ở 3⅜ inch, hoàn toàn nằm trong giới hạn nước tự do cho phép."
+          },
+          {
+            speaker: "Second mate",
+            text: "Should we also draw top, middle, and bottom samples from Tank No. 3 and Tank No. 4 for the laboratory?",
+            en: "Should we also draw top, middle, and bottom samples from Tank No. 3 and Tank No. 4 for the laboratory?",
+            vi: "Chúng ta có cần lấy mẫu tầng trên, tầng giữa và tầng đáy từ Két số 3 và Két số 4 gửi phòng thí nghiệm không?"
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Yes, please seal two composite bottles per tank — one for the shore receiver and one retained on board by the vessel.",
+            en: "Yes, please seal two composite bottles per tank — one for the shore receiver and one retained on board by the vessel.",
+            vi: "Có, xin niêm phong hai chai mẫu hỗn hợp cho mỗi két — một chai cho người nhận trên bờ và một chai lưu giữ trên tàu."
+          },
+          {
+            speaker: "Second mate",
+            text: "Done. The mean temperature across all cargo tanks works out to exactly 80°F, matching the Master's heating log.",
+            en: "Done. The mean temperature across all cargo tanks works out to exactly 80°F, matching the Master's heating log.",
+            vi: "Đã xong. Nhiệt độ trung bình trên toàn bộ các két hàng tính ra đúng 80°F, khớp với nhật ký hâm dầu của Thuyền trưởng."
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Let's check the trim correction in the ship's ullage tables for 0.3 metres by the stern so our computed volume is exact.",
+            en: "Let's check the trim correction in the ship's ullage tables for 0.3 metres by the stern so our computed volume is exact.",
+            vi: "Hãy tra số hiệu chỉnh chúi lái trong bảng ullage của tàu cho độ chúi lái 0,3 mét để thể tích tính toán thật chính xác."
+          },
+          {
+            speaker: "Second mate",
+            text: "Here are the calibrated ullage tables. Every reading is entered clearly and ready for your counter-signature.",
+            en: "Here are the calibrated ullage tables. Every reading is entered clearly and ready for your counter-signature.",
+            vi: "Đây là bảng tra ullage đã hiệu chuẩn. Mọi số đo đã được ghi rõ ràng và sẵn sàng để ông đồng ký xác nhận."
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Everything is in order, Second Mate. Let's take these completed outage measurements up to the Captain.",
+            en: "Everything is in order, Second Mate. Let's take these completed outage measurements up to the Captain.",
+            vi: "Mọi thứ đều chuẩn xác, thưa Phó 2. Chúng ta mang bảng số đo hoàn chỉnh này lên gặp Thuyền trưởng nhé."
+          }
         ]
       },
       {
         title: "Dialogue 12, 13 & 14: Trim Safety, Barge Drains & Stripping",
         lines: [
-          { speaker: "Captain", text: "I'll have to stop discharging forward tanks and pump out aft tanks — the ship draws too much aft, which is dangerous for the rudder and propeller." },
-          { speaker: "Cargo superintendent", text: "Please leave a one-metre layer in centre tanks 7 and 8 for a barge to collect the drains." },
-          { speaker: "Captain", text: "All right, but confirm by official letter that we won't take into account any additional samples from the barge." },
-          { speaker: "Cargo superintendent", text: "As soon as stripping is completed, we'll inspect the tanks. Please also press the pipeline with the ship's pump." },
-          { speaker: "Captain", text: "To avoid claims for water contamination in shore tanks, please give us a written order to that effect." }
+          {
+            speaker: "Captain",
+            text: "I'll have to stop discharging forward tanks and pump out aft tanks — the ship draws too much aft, which is dangerous for the rudder and propeller.",
+            en: "I'll have to stop discharging forward tanks and pump out aft tanks — the ship draws too much aft, which is dangerous for the rudder and propeller.",
+            vi: "Tôi sẽ phải dừng bơm các két phía mũi và chuyển sang bơm các két phía lái — tàu đang chúi lái quá nhiều, rất nguy hiểm cho bánh lái và chân vịt."
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Please leave a one-metre layer in centre tanks 7 and 8 for a barge to collect the drains.",
+            en: "Please leave a one-metre layer in centre tanks 7 and 8 for a barge to collect the drains.",
+            vi: "Xin ông để lại một lớp dầu dày một mét trong két trung tâm số 7 và số 8 để sà lan vào thu gom phần dầu vét."
+          },
+          {
+            speaker: "Captain",
+            text: "All right, but confirm by official letter that we won't take into account any additional samples from the barge.",
+            en: "All right, but confirm by official letter that we won't take into account any additional samples from the barge.",
+            vi: "Được thôi, nhưng ông phải xác nhận bằng văn bản chính thức rằng chúng tôi sẽ không tính đến bất kỳ mẫu thử bổ sung nào lấy từ sà lan."
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "As soon as stripping is completed, we'll inspect the tanks. Please also press the pipeline with the ship's pump.",
+            en: "As soon as stripping is completed, we'll inspect the tanks. Please also press the pipeline with the ship's pump.",
+            vi: "Ngay khi hoàn tất việc bơm vét cạn két, chúng tôi sẽ kiểm tra két. Xin ông cũng dùng bơm tàu để đẩy sạch đường ống nhé."
+          },
+          {
+            speaker: "Captain",
+            text: "To avoid claims for water contamination in shore tanks, please give us a written order to that effect.",
+            en: "To avoid claims for water contamination in shore tanks, please give us a written order to that effect.",
+            vi: "Để tránh các khiếu nại về nhiễm nước trong các bồn chứa trên bờ, xin ông cấp cho chúng tôi lệnh bằng văn bản về việc đó."
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Fair enough, Captain. I will issue both written letters right away — one covering the barge drains and one authorizing pipeline pressing.",
+            en: "Fair enough, Captain. I will issue both written letters right away — one covering the barge drains and one authorizing pipeline pressing.",
+            vi: "Hợp lý thôi, thưa Thuyền trưởng. Tôi sẽ phát hành cả hai văn bản ngay lập tức — một bản về phần dầu vét sang sà lan và một bản ủy quyền đẩy sạch đường ống."
+          },
+          {
+            speaker: "Captain",
+            text: "Thank you. Our aft draft is already coming up nicely now that we switched pumps to the aft tanks. When will the barge come alongside?",
+            en: "Thank you. Our aft draft is already coming up nicely now that we switched pumps to the aft tanks. When will the barge come alongside?",
+            vi: "Cảm ơn ông. Mớn lái của tàu đã giảm xuống tốt hơn nhiều từ khi chúng tôi chuyển bơm sang các két phía lái. Khi nào sà lan cập mạn?"
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "She is standing by off the berth and will moor on your port side at 22:00 hours. How long will final stripping of the remaining tanks take?",
+            en: "She is standing by off the berth and will moor on your port side at 22:00 hours. How long will final stripping of the remaining tanks take?",
+            vi: "Sà lan đang chờ ngoài cầu cảng và sẽ cập mạn trái tàu ông lúc 22:00 giờ. Việc bơm vét cạn các két còn lại sẽ mất bao lâu?"
+          },
+          {
+            speaker: "Captain",
+            text: "About ninety minutes once we give the ship a slight stern trim to help drain every tank completely dry.",
+            en: "About ninety minutes once we give the ship a slight stern trim to help drain every tank completely dry.",
+            vi: "Khoảng 90 phút sau khi chúng tôi cho tàu hơi chúi lái nhẹ để rút cạn hoàn toàn từng két."
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Excellent. After stripping and final tank inspection, I will sign the Certificate of Tank Inspection confirming all cargo has been discharged and the tanks are dry.",
+            en: "Excellent. After stripping and final tank inspection, I will sign the Certificate of Tank Inspection confirming all cargo has been discharged and the tanks are dry.",
+            vi: "Tuyệt vời. Sau khi bơm vét và kiểm tra két lần cuối, tôi sẽ ký Giấy chứng nhận kiểm tra két xác nhận toàn bộ hàng đã được dỡ sạch và các két đã khô."
+          },
+          {
+            speaker: "Captain",
+            text: "And please ensure the hoses are drained before disconnecting at the manifold so not a single drop spills on deck or into the harbour.",
+            en: "And please ensure the hoses are drained before disconnecting at the manifold so not a single drop spills on deck or into the harbour.",
+            vi: "Và xin đảm bảo các ống mềm đã được rút cạn trước khi tháo khớp nối tại ống góp để không rơi vãi dù chỉ một giọt ra boong hay xuống cảng."
+          },
+          {
+            speaker: "Cargo superintendent",
+            text: "Rest assured, Captain. Our terminal crew will blow the hoses clear and present the final dry-tank certificate before midnight.",
+            en: "Rest assured, Captain. Our terminal crew will blow the hoses clear and present the final dry-tank certificate before midnight.",
+            vi: "Thuyền trưởng cứ yên tâm. Đội cầu cảng của chúng tôi sẽ thổi sạch ống mềm và trình giấy chứng nhận két khô cuối cùng trước nửa đêm."
+          }
         ]
       }
     ],
@@ -850,39 +1786,297 @@ window.LESSONS_5_8 = [
       {
         title: "Dialogue 1: Ordering Fresh Meat, Potatoes & Fruit",
         lines: [
-          { speaker: "Chief mate", text: "Here is the list of provisions we need. What can you supply us with and what are your prices?" },
-          { speaker: "Shipchandler", text: "Fresh meat is not available now, only salted meat — unless you pay a higher price (4s 5d a pound F.O.B.) and wait until the day after tomorrow." },
-          { speaker: "Chief mate", text: "All right, bring us fresh meat by the day after tomorrow. What about potatoes?" },
-          { speaker: "Shipchandler", text: "Potatoes are scarce; we can obtain 3/4 of your quantity at £3:6:0 per 100-lb sack." },
-          { speaker: "Chief mate", text: "Make sure the quality is good. For fruit, I leave the choice to your discretion — give us 300 lbs bananas, 100 lbs oranges, 50 lbs pineapples, and 500 lbs grapes, ripe and fresh." }
+          {
+            speaker: "Chief mate",
+            text: "Here is the list of provisions we need. What can you supply us with and what are your prices?",
+            en: "Here is the list of provisions we need. What can you supply us with and what are your prices?",
+            vi: "Đây là danh sách thực phẩm dự trữ chúng tôi cần. Ông có thể cung cấp những gì và giá cả thế nào?"
+          },
+          {
+            speaker: "Shipchandler",
+            text: "Fresh meat is not available now, only salted meat — unless you pay a higher price (4s 5d a pound F.O.B.) and wait until the day after tomorrow.",
+            en: "Fresh meat is not available now, only salted meat — unless you pay a higher price (4s 5d a pound F.O.B.) and wait until the day after tomorrow.",
+            vi: "Hiện tại không có sẵn thịt tươi, chỉ có thịt muối — trừ khi ông trả giá cao hơn (4 shilling 5 pence một bảng Anh giao lên tàu) và chờ đến ngày kia."
+          },
+          {
+            speaker: "Chief mate",
+            text: "All right, bring us fresh meat by the day after tomorrow. What about potatoes?",
+            en: "All right, bring us fresh meat by the day after tomorrow. What about potatoes?",
+            vi: "Được rồi, mang thịt tươi cho chúng tôi vào ngày kia. Thế còn khoai tây thì sao?"
+          },
+          {
+            speaker: "Shipchandler",
+            text: "Potatoes are scarce; we can obtain 3/4 of your quantity at £3:6:0 per 100-lb sack.",
+            en: "Potatoes are scarce; we can obtain 3/4 of your quantity at £3:6:0 per 100-lb sack.",
+            vi: "Khoai tây đang khan hiếm; chúng tôi có thể mua được 3/4 số lượng ông yêu cầu với giá 3 bảng 6 shilling mỗi bao 100 pound."
+          },
+          {
+            speaker: "Chief mate",
+            text: "Make sure the quality is good. For fruit, I leave the choice to your discretion — give us 300 lbs bananas, 100 lbs oranges, 50 lbs pineapples, and 500 lbs grapes, ripe and fresh.",
+            en: "Make sure the quality is good. For fruit, I leave the choice to your discretion — give us 300 lbs bananas, 100 lbs oranges, 50 lbs pineapples, and 500 lbs grapes, ripe and fresh.",
+            vi: "Đảm bảo chất lượng phải tốt nhé. Về trái cây, tôi để tùy ông chọn — cấp cho chúng tôi 300 pound chuối, 100 pound cam, 50 pound dứa và 500 pound nho, phải chín và tươi."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "You can count on us, Chief Mate. We have been transacting business with your steamship line for years and we never supply inferior foodstuffs.",
+            en: "You can count on us, Chief Mate. We have been transacting business with your steamship line for years and we never supply inferior foodstuffs.",
+            vi: "Đại phó cứ yên tâm. Chúng tôi đã giao dịch với hãng tàu của ông nhiều năm rồi và không bao giờ cung cấp thực phẩm kém chất lượng."
+          },
+          {
+            speaker: "Chief mate",
+            text: "We are on a long-term voyage and ran out of stores faster than expected, so we also need fresh eggs, butter, and green vegetables if you have them in stock.",
+            en: "We are on a long-term voyage and ran out of stores faster than expected, so we also need fresh eggs, butter, and green vegetables if you have them in stock.",
+            vi: "Chúng tôi đang đi chuyến dài ngày và hết đồ dự trữ nhanh hơn dự kiến, nên cũng cần thêm trứng tươi, bơ và rau xanh nếu ông có sẵn trong kho."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "All of those are in stock with our local suppliers at very reasonable prices. I can quote you exact figures on a written price list within an hour.",
+            en: "All of those are in stock with our local suppliers at very reasonable prices. I can quote you exact figures on a written price list within an hour.",
+            vi: "Tất cả những thứ đó đều có sẵn ở các nhà cung cấp địa phương của chúng tôi với giá rất hợp lý. Tôi có thể báo giá chi tiết bằng văn bản cho ông trong vòng một giờ."
+          },
+          {
+            speaker: "Chief mate",
+            text: "Please do. Our ship's agent recommended your firm as reliable and trustworthy, and he will verify that all prices match current market bids.",
+            en: "Please do. Our ship's agent recommended your firm as reliable and trustworthy, and he will verify that all prices match current market bids.",
+            vi: "Ông làm thế nhé. Đại lý tàu đã giới thiệu công ty ông là đơn vị uy tín, đáng tin cậy, và ông ấy sẽ kiểm tra xem mọi mức giá có khớp với giá thị trường hiện tại không."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "Of course. When should our lorry deliver the first batch of fruit and vegetables alongside the gangway?",
+            en: "Of course. When should our lorry deliver the first batch of fruit and vegetables alongside the gangway?",
+            vi: "Tất nhiên rồi. Khi nào xe tải của chúng tôi nên giao đợt trái cây và rau củ đầu tiên tới chân cầu thang mạn?"
+          },
+          {
+            speaker: "Chief mate",
+            text: "Tomorrow morning at 08:00 hours sharp, and the fresh meat the day after tomorrow before noon so the Chief Steward can stow everything in the refrigerated rooms.",
+            en: "Tomorrow morning at 08:00 hours sharp, and the fresh meat the day after tomorrow before noon so the Chief Steward can stow everything in the refrigerated rooms.",
+            vi: "Sáng mai đúng 08:00 giờ, còn thịt tươi thì trước trưa ngày kia để Quản trị trưởng kịp xếp toàn bộ vào kho lạnh."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "Everything is noted down, Chief Mate. Our lorry will be right alongside at 08:00 tomorrow with fresh, first-grade provisions.",
+            en: "Everything is noted down, Chief Mate. Our lorry will be right alongside at 08:00 tomorrow with fresh, first-grade provisions.",
+            vi: "Tôi đã ghi nhận đầy đủ, thưa Đại phó. Xe tải của chúng tôi sẽ có mặt đúng 08:00 sáng mai với thực phẩm tươi ngon loại một."
+          }
         ]
       },
       {
         title: "Dialogue 2: Exchange Rate, 10% Reduction & Payment via Agent",
         lines: [
-          { speaker: "Chief mate", text: "Your prices for fruit and vegetables are rather high. What is the rate of exchange?" },
-          { speaker: "Shipchandler", text: "Two local gulden equal US $1.00, and 10 gulden equal £1. If you take 12–15 cwt of vegetables and fruit, I can make a reduction of ten percent." },
-          { speaker: "Chief mate", text: "That's settled. I'll take 5 cwt of fresh mackerel, 3 cwt of fresh meat, and the vegetables and melons delivered not later than tomorrow." },
-          { speaker: "Shipchandler", text: "How shall we settle payment — in cash or through your agents?" },
-          { speaker: "Chief mate", text: "Let's settle our accounts through our agents, Messrs. Hutchison & Co. Make out a proper invoice and bill." }
+          {
+            speaker: "Chief mate",
+            text: "Your prices for fruit and vegetables are rather high. What is the rate of exchange?",
+            en: "Your prices for fruit and vegetables are rather high. What is the rate of exchange?",
+            vi: "Giá trái cây và rau củ của ông hơi cao đấy. Tỷ giá hối đoái hiện tại là bao nhiêu?"
+          },
+          {
+            speaker: "Shipchandler",
+            text: "Two local gulden equal US $1.00, and 10 gulden equal £1. If you take 12–15 cwt of vegetables and fruit, I can make a reduction of ten percent.",
+            en: "Two local gulden equal US $1.00, and 10 gulden equal £1. If you take 12–15 cwt of vegetables and fruit, I can make a reduction of ten percent.",
+            vi: "Hai đồng gulden địa phương bằng 1 đô la Mỹ, và 10 gulden bằng 1 bảng Anh. Nếu ông lấy 12–15 tạ (cwt) rau củ và trái cây, tôi có thể giảm giá 10 phần trăm."
+          },
+          {
+            speaker: "Chief mate",
+            text: "That's settled. I'll take 5 cwt of fresh mackerel, 3 cwt of fresh meat, and the vegetables and melons delivered not later than tomorrow.",
+            en: "That's settled. I'll take 5 cwt of fresh mackerel, 3 cwt of fresh meat, and the vegetables and melons delivered not later than tomorrow.",
+            vi: "Thống nhất như vậy. Tôi sẽ lấy 5 tạ cá thu tươi, 3 tạ thịt tươi cùng rau củ và dưa, giao không muộn hơn ngày mai."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "How shall we settle payment — in cash or through your agents?",
+            en: "How shall we settle payment — in cash or through your agents?",
+            vi: "Chúng ta sẽ thanh toán thế nào — bằng tiền mặt hay qua đại lý của tàu?"
+          },
+          {
+            speaker: "Chief mate",
+            text: "Let's settle our accounts through our agents, Messrs. Hutchison & Co. Make out a proper invoice and bill.",
+            en: "Let's settle our accounts through our agents, Messrs. Hutchison & Co. Make out a proper invoice and bill.",
+            vi: "Hãy quyết toán qua đại lý của chúng tôi, hãng Hutchison & Co. Ông lập hóa đơn và phiếu tính tiền đầy đủ nhé."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "With pleasure. We know Messrs. Hutchison & Co. well — they always settle accounts promptly once the Captain signs the invoice.",
+            en: "With pleasure. We know Messrs. Hutchison & Co. well — they always settle accounts promptly once the Captain signs the invoice.",
+            vi: "Rất sẵn lòng. Chúng tôi biết rõ hãng Hutchison & Co. — họ luôn thanh toán nhanh chóng ngay khi Thuyền trưởng ký hóa đơn."
+          },
+          {
+            speaker: "Chief mate",
+            text: "How much will that come to in total after the ten percent wholesale reduction?",
+            en: "How much will that come to in total after the ten percent wholesale reduction?",
+            vi: "Tổng cộng sẽ hết bao nhiêu tiền sau khi đã giảm giá sỉ 10 phần trăm?"
+          },
+          {
+            speaker: "Shipchandler",
+            text: "Including the mackerel, fresh meat, and 14 cwt of vegetables and melons, it comes to roughly £142 sterling at today's rate of exchange.",
+            en: "Including the mackerel, fresh meat, and 14 cwt of vegetables and melons, it comes to roughly £142 sterling at today's rate of exchange.",
+            vi: "Bao gồm cá thu, thịt tươi và 14 tạ rau củ và dưa, tổng cộng vào khoảng 142 bảng Anh theo tỷ giá hôm nay."
+          },
+          {
+            speaker: "Chief mate",
+            text: "Make sure the ten percent reduction is clearly itemized on the invoice, because our agent must verify every calculation before entering it into the disbursement account.",
+            en: "Make sure the ten percent reduction is clearly itemized on the invoice, because our agent must verify every calculation before entering it into the disbursement account.",
+            vi: "Nhớ ghi rõ khoản giảm giá 10 phần trăm thành từng mục trên hóa đơn, vì đại lý của chúng tôi phải kiểm tra mọi phép tính trước khi đưa vào bản quyết toán cảng phí."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "Of course, every item, weight, and unit price will be listed transparently in compliance with your agent's requirements.",
+            en: "Of course, every item, weight, and unit price will be listed transparently in compliance with your agent's requirements.",
+            vi: "Tất nhiên rồi, từng mặt hàng, trọng lượng và đơn giá sẽ được liệt kê minh bạch phù hợp với yêu cầu của đại lý."
+          },
+          {
+            speaker: "Chief mate",
+            text: "Also, please pack the fresh mackerel in crushed ice so it arrives in prime condition for the galley.",
+            en: "Also, please pack the fresh mackerel in crushed ice so it arrives in prime condition for the galley.",
+            vi: "Ngoài ra, xin ướp cá thu tươi trong đá bào để cá đến bếp tàu trong tình trạng tươi ngon nhất."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "Will do, Chief Mate. Everything will be iced, weighed, and delivered alongside before noon tomorrow.",
+            en: "Will do, Chief Mate. Everything will be iced, weighed, and delivered alongside before noon tomorrow.",
+            vi: "Rõ rồi, thưa Đại phó. Mọi thứ sẽ được ướp đá, cân đo và giao tới mạn tàu trước trưa ngày mai."
+          }
         ]
       },
       {
         title: "Dialogue 3: Buying Bonded Wine & Cigarettes",
         lines: [
-          { speaker: "Chief mate", text: "Someone told me that bonded goods are cheaper. We are going to the tropics and need wine for the crew. How can it be arranged?" },
-          { speaker: "Shipchandler", text: "Certainly, you don't pay import duties. State what you want, I'll fill out the Stores Authority form, and you sign it in the presence of the customs officer." },
-          { speaker: "Chief mate", text: "Ordinary wine is 10 shillings a gallon. 400 litres is about 100 gallons. Put down 100 gallons of wine and 4 blocks of cigarettes." }
+          {
+            speaker: "Chief mate",
+            text: "Someone told me that bonded goods are cheaper. We are going to the tropics and need wine for the crew. How can it be arranged?",
+            en: "Someone told me that bonded goods are cheaper. We are going to the tropics and need wine for the crew. How can it be arranged?",
+            vi: "Có người bảo tôi hàng ngoại quan (bonded goods) rẻ hơn. Chúng tôi sắp đi vùng nhiệt đới và cần mua rượu vang cho thuyền viên. Thủ tục thu xếp thế nào?"
+          },
+          {
+            speaker: "Shipchandler",
+            text: "Certainly, you don't pay import duties. State what you want, I'll fill out the Stores Authority form, and you sign it in the presence of the customs officer.",
+            en: "Certainly, you don't pay import duties. State what you want, I'll fill out the Stores Authority form, and you sign it in the presence of the customs officer.",
+            vi: "Chắc chắn rồi, tàu không phải trả thuế nhập khẩu. Ông cứ nêu rõ những gì cần mua, tôi sẽ điền mẫu Stores Authority và ông ký trước mặt nhân viên hải quan."
+          },
+          {
+            speaker: "Chief mate",
+            text: "Ordinary wine is 10 shillings a gallon. 400 litres is about 100 gallons. Put down 100 gallons of wine and 4 blocks of cigarettes.",
+            en: "Ordinary wine is 10 shillings a gallon. 400 litres is about 100 gallons. Put down 100 gallons of wine and 4 blocks of cigarettes.",
+            vi: "Rượu vang thường giá 10 shilling một gallon. 400 lít khoảng 100 gallon. Ông ghi 100 gallon rượu vang và 4 cây thuốc lá nhé."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "What other bonded goods do you need? Our bonded warehouse also stocks tea, coffee, cocoa, sugar, and spirits free of import duty.",
+            en: "What other bonded goods do you need? Our bonded warehouse also stocks tea, coffee, cocoa, sugar, and spirits free of import duty.",
+            vi: "Ông có cần thêm hàng ngoại quan nào khác không? Kho ngoại quan của chúng tôi cũng có sẵn trà, cà phê, ca cao, đường và rượu mạnh miễn thuế nhập khẩu."
+          },
+          {
+            speaker: "Chief mate",
+            text: "Let me check my provisions list — please add 50 lbs of roasted coffee, 30 lbs of black tea, and 200 lbs of refined sugar.",
+            en: "Let me check my provisions list — please add 50 lbs of roasted coffee, 30 lbs of black tea, and 200 lbs of refined sugar.",
+            vi: "Để tôi xem danh sách thực phẩm — xin thêm 50 pound cà phê rang, 30 pound trà đen và 200 pound đường tinh luyện."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "Because these goods are delivered for crew use on an international voyage, they are treated as re-exported and exempt from local duty.",
+            en: "Because these goods are delivered for crew use on an international voyage, they are treated as re-exported and exempt from local duty.",
+            vi: "Vì số hàng này được cấp cho thuyền viên sử dụng trên chuyến hải trình quốc tế, chúng được coi như tái xuất và miễn thuế địa phương."
+          },
+          {
+            speaker: "Chief mate",
+            text: "What document do we need to bring the bonded goods past the port gate and aboard the ship?",
+            en: "What document do we need to bring the bonded goods past the port gate and aboard the ship?",
+            vi: "Chúng ta cần giấy tờ gì để đưa số hàng ngoại quan này qua cổng cảng và lên tàu?"
+          },
+          {
+            speaker: "Shipchandler",
+            text: "Once you sign the Stores Authority form before the customs and excise officers, I will obtain a Victualling Bill from the Customs House to accompany the delivery.",
+            en: "Once you sign the Stores Authority form before the customs and excise officers, I will obtain a Victualling Bill from the Customs House to accompany the delivery.",
+            vi: "Sau khi ông ký mẫu Stores Authority trước mặt cán bộ hải quan và thuế tiêu thụ đặc biệt, tôi sẽ xin Hóa đơn tiếp tế thực phẩm (Victualling Bill) tại Hải quan để đi kèm lô hàng."
+          },
+          {
+            speaker: "Chief mate",
+            text: "Will the customs officer seal our bonded store locker after delivery while we remain in port?",
+            en: "Will the customs officer seal our bonded store locker after delivery while we remain in port?",
+            vi: "Cán bộ hải quan có niêm phong kho hàng miễn thuế của tàu sau khi giao hàng trong thời gian chúng tôi còn đậu ở cảng không?"
+          },
+          {
+            speaker: "Shipchandler",
+            text: "Yes, the excise officer will verify the quantities against the Victualling Bill and place a customs seal on the locker until you clear port limits.",
+            en: "Yes, the excise officer will verify the quantities against the Victualling Bill and place a customs seal on the locker until you clear port limits.",
+            vi: "Có, nhân viên thuế sẽ đối chiếu số lượng với Victualling Bill và dán niêm phong hải quan lên kho cho đến khi tàu rời khỏi vùng nước cảng."
+          }
         ]
       },
       {
         title: "Dialogue 5: Inspecting & Weighing Delivered Provisions",
         lines: [
-          { speaker: "Chief steward", text: "Let me check the invoice and put the butter on the scales: 110 lbs = 49.9 kg, exact weight and good taste. Sausage: 80 lbs = 36.3 kg, fresh." },
-          { speaker: "Shipchandler", text: "You may be quite sure the weights are exact." },
-          { speaker: "Chief steward", text: "I know, I am not a greenhorn in this business! Wait — this cheese looks musty, and the meat is tainted. I cannot accept the meat." },
-          { speaker: "Shipchandler", text: "The cheese is a special mould-crust variety, Sir. As for the meat, if you insist, I'll have it substituted right away." },
-          { speaker: "Chief steward", text: "Yes, please. Once you substitute better meat, I'll report to the Chief Mate to sign the invoice." }
+          {
+            speaker: "Chief steward",
+            text: "Let me check the invoice and put the butter on the scales: 110 lbs = 49.9 kg, exact weight and good taste. Sausage: 80 lbs = 36.3 kg, fresh.",
+            en: "Let me check the invoice and put the butter on the scales: 110 lbs = 49.9 kg, exact weight and good taste. Sausage: 80 lbs = 36.3 kg, fresh.",
+            vi: "Để tôi kiểm tra hóa đơn và đặt bơ lên cân: 110 pound = 49,9 kg, đúng trọng lượng và vị ngon. Xúc xích: 80 pound = 36,3 kg, tươi ngon."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "You may be quite sure the weights are exact.",
+            en: "You may be quite sure the weights are exact.",
+            vi: "Ông cứ hoàn toàn yên tâm rằng trọng lượng đều chính xác."
+          },
+          {
+            speaker: "Chief steward",
+            text: "I know, I am not a greenhorn in this business! Wait — this cheese looks musty, and the meat is tainted. I cannot accept the meat.",
+            en: "I know, I am not a greenhorn in this business! Wait — this cheese looks musty, and the meat is tainted. I cannot accept the meat.",
+            vi: "Tôi biết chứ, tôi không phải tay mơ trong nghề này đâu! Khoan đã — phô mai này trông bị mốc, còn thịt thì bị ôi thiu rồi. Tôi không thể nhận số thịt này."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "The cheese is a special mould-crust variety, Sir. As for the meat, if you insist, I'll have it substituted right away.",
+            en: "The cheese is a special mould-crust variety, Sir. As for the meat, if you insist, I'll have it substituted right away.",
+            vi: "Phô mai này là loại có lớp vỏ nấm mốc đặc trưng, thưa ông. Còn về thịt, nếu ông yêu cầu, tôi sẽ cho đổi lại ngay lập tức."
+          },
+          {
+            speaker: "Chief steward",
+            text: "Yes, please. Once you substitute better meat, I'll report to the Chief Mate to sign the invoice.",
+            en: "Yes, please. Once you substitute better meat, I'll report to the Chief Mate to sign the invoice.",
+            vi: "Đúng, làm ơn đổi ngay. Khi ông đổi thịt ngon hơn tới, tôi sẽ báo cáo Đại phó ký hóa đơn."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "I apologize for that batch of beef, Chief Steward — our refrigerated lorry will return within an hour with prime chilled cuts straight from the cold store.",
+            en: "I apologize for that batch of beef, Chief Steward — our refrigerated lorry will return within an hour with prime chilled cuts straight from the cold store.",
+            vi: "Tôi xin lỗi về lô thịt bò đó, thưa Quản trị trưởng — xe tải đông lạnh của chúng tôi sẽ quay lại trong vòng một giờ với thịt mát loại một lấy thẳng từ kho lạnh."
+          },
+          {
+            speaker: "Chief steward",
+            text: "All right. Let's also check these sacks of potatoes while we are here — open two sacks at random so I can inspect them for rot.",
+            en: "All right. Let's also check these sacks of potatoes while we are here — open two sacks at random so I can inspect them for rot.",
+            vi: "Được rồi. Sẵn tiện hãy kiểm tra mấy bao khoai tây này luôn — mở ngẫu nhiên hai bao để tôi kiểm tra xem có bị thối không."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "Here you are, Sir — firm, dry, and clean. Let's put one sack on the scales: 100 lbs net, not counting the tare of the sack.",
+            en: "Here you are, Sir — firm, dry, and clean. Let's put one sack on the scales: 100 lbs net, not counting the tare of the sack.",
+            vi: "Mời ông xem — củ chắc, khô và sạch. Đặt một bao lên cân nào: đúng 100 pound tịnh, chưa tính bì bao."
+          },
+          {
+            speaker: "Chief steward",
+            text: "Good, the potatoes and fruit are acceptable. I will have the messboys stow the butter, sausage, and cheese into the cold room right away.",
+            en: "Good, the potatoes and fruit are acceptable. I will have the messboys stow the butter, sausage, and cheese into the cold room right away.",
+            vi: "Tốt, khoai tây và trái cây đều đạt yêu cầu. Tôi sẽ cho phục vụ viên cất bơ, xúc xích và phô mai vào kho lạnh ngay."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "Thank you, Chief Steward. Should I leave the amended delivery note with you until the replacement meat arrives?",
+            en: "Thank you, Chief Steward. Should I leave the amended delivery note with you until the replacement meat arrives?",
+            vi: "Cảm ơn Quản trị trưởng. Tôi để lại phiếu giao hàng đã chỉnh sửa chỗ ông cho đến khi thịt thay thế tới nhé?"
+          },
+          {
+            speaker: "Chief steward",
+            text: "Yes, leave it here. Once we weigh and inspect the fresh meat on the scales, the Chief Mate and Captain will sign the final invoice for your agent settlement.",
+            en: "Yes, leave it here. Once we weigh and inspect the fresh meat on the scales, the Chief Mate and Captain will sign the final invoice for your agent settlement.",
+            vi: "Ừ, để lại đây. Sau khi chúng tôi cân và kiểm tra lô thịt tươi mới trên cân, Đại phó và Thuyền trưởng sẽ ký hóa đơn cuối cùng để ông quyết toán với đại lý."
+          },
+          {
+            speaker: "Shipchandler",
+            text: "Very good, Sir. I will be back on the gangway with the fresh meat before 11:00 hours.",
+            en: "Very good, Sir. I will be back on the gangway with the fresh meat before 11:00 hours.",
+            vi: "Rất tốt, thưa ông. Tôi sẽ quay lại cầu thang mạn với lô thịt tươi trước 11:00 giờ."
+          }
         ]
       }
     ],
